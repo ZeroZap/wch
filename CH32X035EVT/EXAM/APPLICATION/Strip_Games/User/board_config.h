@@ -49,6 +49,14 @@
 /* PB10 is not bonded and every other UART TX is taken, so no log output. */
 #define WSP_DEBUG_UART          0
 
+/* PC18/PC19 double as SWDIO/SWCLK.  The app has to release them from the debug
+ * interface before PIOC can drive the strip, so keep SWD alive for this long
+ * after reset (a debugger can attach during the window).  Set to 0 to take the
+ * pad immediately. */
+#ifndef WSP_SWJ_RELEASE_DELAY_MS
+#define WSP_SWJ_RELEASE_DELAY_MS    2000u
+#endif
+
 #else /* WSP_BOARD_LQFP48 */
 
 #define WSP_BOARD_NAME          "CH32X035 LQFP48"
@@ -57,6 +65,7 @@
 #define WSP_WS2812_PIOC_PIN     WS2812_PIOC_PC7
 
 #define WSP_DEBUG_UART          1           /* USART1 TX on PB10, pin 30 */
+#define WSP_SWJ_RELEASE_DELAY_MS 0u          /* PC7 keeps SWD usable */
 
 #endif
 
@@ -67,5 +76,32 @@
 #define WSP_P2_PIN              GPIO_Pin_1   /* LQFP48 pin 11 / TSSOP20 pin 7 */
 #define WSP_BUZZER_PORT         GPIOA
 #define WSP_BUZZER_PIN          GPIO_Pin_2   /* LQFP48 pin 12 / TSSOP20 pin 8 */
+
+/* Buzzer type on PA2 / TIM2_CH3.
+ *   0 = passive: 50% square wave, the note frequency sets the pitch
+ *   1 = active : steady high while a sound is requested, the part generates
+ *               its own fixed pitch (build with -DWSP_BUZZER_ACTIVE=1)
+ * A 5 V active buzzer driven straight from a 3.3 V pin may be quiet; use a
+ * transistor or a low-level-trigger module in that case. */
+#ifndef WSP_BUZZER_ACTIVE
+#define WSP_BUZZER_ACTIVE       0
+#endif
+
+/* Button polarity.
+ *   0 = pressed pulls the pin to GND (internal pull-up), the reference wiring
+ *   1 = pressed drives the pin high (internal pull-down, e.g. a button module
+ *       that idles low)
+ * If the game switches by itself every 5 s, the board is wired the other way. */
+#ifndef WSP_BUTTON_ACTIVE_HIGH
+#define WSP_BUTTON_ACTIVE_HIGH  0
+#endif
+
+#if WSP_BUTTON_ACTIVE_HIGH
+#define WSP_BUTTON_GPIO_MODE    GPIO_Mode_IPD
+#define WSP_BUTTON_PRESSED      Bit_SET
+#else
+#define WSP_BUTTON_GPIO_MODE    GPIO_Mode_IPU
+#define WSP_BUTTON_PRESSED      Bit_RESET
+#endif
 
 #endif /* __BOARD_CONFIG_H */

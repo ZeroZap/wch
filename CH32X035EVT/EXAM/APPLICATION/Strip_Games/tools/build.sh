@@ -28,6 +28,8 @@ OUT="$PROJ/build"
 STANDALONE=0
 PACK=1
 BOARD=LQFP48
+LEDS=48
+SELFTEST=0
 EXTRA=""
 for arg in "$@"; do
     case "$arg" in
@@ -35,6 +37,8 @@ for arg in "$@"; do
     --no-pack)    PACK=0 ;;
     --tssop20)    BOARD=TSSOP20; EXTRA="$EXTRA -DWSP_BOARD=WSP_BOARD_TSSOP20" ;;
     --lqfp48)     BOARD=LQFP48;  EXTRA="$EXTRA -DWSP_BOARD=WSP_BOARD_LQFP48" ;;
+    -DGAME_LEDS=*)     LEDS="${arg#-DGAME_LEDS=}"; EXTRA="$EXTRA $arg" ;;
+    -DGAME_SELFTEST=1) SELFTEST=1; EXTRA="$EXTRA $arg" ;;
     *)            EXTRA="$EXTRA $arg" ;;
     esac
 done
@@ -106,12 +110,33 @@ if [ "$STANDALONE" = "1" ]; then
     sed 's/ORIGIN = 0x00002800, LENGTH = 50K/ORIGIN = 0x00000000, LENGTH = 62K/' \
         "$PROJ/Ld/Link.ld" > "$OUT/Link_standalone.ld"
     link_one strip_games_standalone "$OUT/Link_standalone.ld"
+    BOARD_LC=$(printf '%s' "$BOARD" | tr 'A-Z' 'a-z')
+    mkdir -p "$PROJ/dist"
+    cp "$OUT/strip_games_standalone.bin" \
+       "$PROJ/dist/strip_games_${BOARD_LC}_${LEDS}led_standalone.bin"
     echo
     echo "standalone build: flash build/strip_games_standalone.elf at 0x0 (no bootloader)"
+    echo "dist            : $PROJ/dist/strip_games_${BOARD_LC}_${LEDS}led_standalone.bin"
     exit 0
 fi
 
 link_one strip_games "$PROJ/Ld/Link.ld"
+
+BOARD_LC=$(printf '%s' "$BOARD" | tr 'A-Z' 'a-z')
+TAG="${BOARD_LC}_${LEDS}led"
+if [ "$SELFTEST" = "1" ]; then
+    TAG="${TAG}_selftest"
+fi
+case " $EXTRA " in
+    *"WSP_BUTTON_ACTIVE_HIGH=1"*) TAG="${TAG}_btnhigh" ;;
+esac
+case " $EXTRA " in
+    *"WSP_BUZZER_ACTIVE=1"*) TAG="${TAG}_buzzeractive" ;;
+esac
+DIST="$PROJ/dist"
+mkdir -p "$DIST"
+cp "$OUT/strip_games.bin" "$DIST/strip_games_${TAG}.bin"
+echo "dist      : $DIST/strip_games_${TAG}.bin"
 
 if [ "$PACK" = "0" ]; then
     exit 0
@@ -123,11 +148,15 @@ echo "board: $BOARD"
 PY=${PYTHON:-python}
 
 "$PY" "$IAP/tools/iap_pack.py" "$OUT/strip_games.bin" -o "$OUT/strip_games.img"
+cp "$OUT/strip_games.img" "$DIST/strip_games_${TAG}.img"
+echo "dist      : $DIST/strip_games_${TAG}.img"
 if [ -f "$IAP/build/boot/boot.bin" ]; then
     "$PY" "$IAP/tools/mkfactory.py" --boot "$IAP/build/boot/boot.bin" \
         --app "$OUT/strip_games.img" -o "$OUT/factory.bin"
+    cp "$OUT/factory.bin" "$DIST/factory_${TAG}.bin"
     echo
-    echo "flash with the debugger : sh $IAP/tools/flash.sh factory $OUT/factory.bin"
+    echo "flashable : $DIST/factory_${TAG}.bin"
+    echo "flash with the debugger : sh $IAP/tools/flash.sh factory $DIST/factory_${TAG}.bin"
 else
     echo
     echo "note: $IAP/build/boot/boot.bin not found, skipped factory.bin"

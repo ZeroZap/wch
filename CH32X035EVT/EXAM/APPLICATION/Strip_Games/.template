@@ -1,0 +1,15 @@
+Mcu Type=CH32X035
+Address=0x08000000
+Target Path=obj\Strip_Games.hex
+Erase All=true
+Program=true
+Verify=true
+Reset=true
+
+Vendor=WCH
+Link=WCH-Link
+Toolchain=RISC-V
+Series=CH32X035
+Description=ROM(byte): 62K, SRAM(byte): 20K, CHIP PINS: 20, GPIO PORTS: 18.\nCH32X033 TSSOP20 build of Strip_Games: WS2812 on PC18, buttons PA0/PA1, buzzer PA2, USB on PC16/PC17.
+PeripheralVersion=1.5
+MCU=CH32X035R8T

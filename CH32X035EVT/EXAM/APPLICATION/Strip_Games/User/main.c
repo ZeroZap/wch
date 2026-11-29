@@ -38,6 +38,12 @@
 #define LED_NUM                 GAME_LEDS
 #define BRIGHTNESS              GAME_BRIGHTNESS
 
+/* Bring-up image: skip USB and the games, just prove strip + buzzer.
+ * Build with -DGAME_SELFTEST=1. */
+#ifndef GAME_SELFTEST
+#define GAME_SELFTEST           0
+#endif
+
 /*---------------------------------------------------------------------------
  * Game state
  *---------------------------------------------------------------------------*/
@@ -111,6 +117,12 @@ static void buzzer_init(void)
 
 static void buzzer_set_freq(uint16_t freq)
 {
+#if WSP_BUZZER_ACTIVE
+    /* Active buzzer: its own oscillator sets the pitch, so any note just means
+     * "power on".  ARR stays at the 1 kHz time base, CCR at 100% keeps PA2
+     * steadily high; 0 gives a steady low (silence). */
+    TIM_SetCompare3(TIM2, freq ? (uint16_t)(1000u - 1u) : 0u);
+#else
     if (freq == 0u) {
         TIM_SetCompare3(TIM2, 0);
     } else {
@@ -118,6 +130,7 @@ static void buzzer_set_freq(uint16_t freq)
         TIM_SetAutoreload(TIM2, arr);
         TIM_SetCompare3(TIM2, (uint16_t)(arr / 2u));
     }
+#endif
 }
 
 static void sfx_push(uint16_t freq, uint8_t frames)
@@ -512,6 +525,36 @@ void game_select(uint8_t mode)
 /*---------------------------------------------------------------------------
  * main
  *---------------------------------------------------------------------------*/
+#if GAME_SELFTEST
+static void selftest_loop(void)
+{
+    uint16_t i;
+    uint8_t  on = 1u;
+
+    for (i = 0; i < LED_NUM; i++) {
+        uint8_t v = (uint8_t)((i * 255u) / (LED_NUM - 1u));
+
+        led_buf[i * 3u + 0u] = v;
+        led_buf[i * 3u + 1u] = (uint8_t)(255u - v);
+        led_buf[i * 3u + 2u] = (i & 1u) ? 64u : 0u;
+    }
+
+    while (1) {
+        /* Beep before touching PIOC: if the strip path hangs in
+         * RGB1W_SendRAM_Wait(), the first beep still proves the MCU runs. */
+        buzzer_set_freq(1000u);
+        Delay_Ms(120);
+        buzzer_set_freq(0u);
+
+        ws2812_set_brightness(on ? 255u : 0u);
+        ws2812_show(led_buf, LED_NUM);
+
+        Delay_Ms(400);
+        on = (uint8_t)!on;
+    }
+}
+#endif
+
 int main(void)
 {
     GPIO_InitTypeDef gpio = {0};
@@ -529,11 +572,34 @@ int main(void)
     /* both buttons: pull-up, press to GND */
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
     gpio.GPIO_Pin  = WSP_P1_PIN | WSP_P2_PIN;
-    gpio.GPIO_Mode = GPIO_Mode_IPU;
+    gpio.GPIO_Mode = WSP_BUTTON_GPIO_MODE;
     GPIO_Init(WSP_P1_PORT, &gpio);
 
     buzzer_init();
+
+#if GAME_SELFTEST
+    /* Two short beeps before anything touches PC18/PIOC: "MCU is alive". */
+    buzzer_set_freq(2000u);
+    Delay_Ms(100);
+    buzzer_set_freq(0u);
+    Delay_Ms(120);
+    buzzer_set_freq(2000u);
+    Delay_Ms(100);
+    buzzer_set_freq(0u);
+#endif
+
+#if (WSP_SWJ_RELEASE_DELAY_MS > 0u)
+    /* PC18/PC19 are SWDIO/SWCLK.  Keep the debug port alive for a moment after
+     * reset so a programmer or debugger can still attach, then ws2812_init()
+     * releases the pad to PIOC and SWD is gone until the next power-on. */
+    Delay_Ms(WSP_SWJ_RELEASE_DELAY_MS);
+#endif
+
     ws2812_init();
+
+#if GAME_SELFTEST
+    selftest_loop();
+#endif
 
     srand(tick_ms());
 
@@ -542,6 +608,12 @@ int main(void)
 
     strip_usb_init();
     game_select(GAME_TUG_OF_WAR);
+
+    /* Power-on chirp: audible proof the app started, even with no debugger and
+     * before the first frame.  The games themselves stay quiet until an event. */
+    buzzer_set_freq(1500u);
+    Delay_Ms(60);
+    buzzer_set_freq(0u);
 
     next_frame = tick_ms();
 
@@ -562,8 +634,8 @@ int main(void)
         }
         next_frame += GAME_FRAME_MS;
 
-        p1 = (uint8_t)(GPIO_ReadInputDataBit(WSP_P1_PORT, WSP_P1_PIN) == Bit_RESET);
-        p2 = (uint8_t)(GPIO_ReadInputDataBit(WSP_P2_PORT, WSP_P2_PIN) == Bit_RESET);
+        p1 = (uint8_t)(GPIO_ReadInputDataBit(WSP_P1_PORT, WSP_P1_PIN) == WSP_BUTTON_PRESSED);
+        p2 = (uint8_t)(GPIO_ReadInputDataBit(WSP_P2_PORT, WSP_P2_PIN) == WSP_BUTTON_PRESSED);
 
         /* Both buttons held: next game.  5 s is 10x the charge threshold, so a
          * normal hold-and-fire in game 1 never reaches it.  The hold is silent:

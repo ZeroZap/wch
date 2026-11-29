@@ -48,8 +48,20 @@ Strip_Games/
 > 这里统一改成 `PA2 / TIM2_CH3`（PinMux 默认复用里就有 `T2C3`）。
 
 供电建议（来自设计文档）：灯带 `VDD` 串一颗 1N4007 降到约 4.3 V，让 3.3 V 逻辑
-高电平稳定过阈值；灯带电源并 470~1000 µF 电解电容防爆闪拉低 USB 5 V。
-软件已把整体亮度限制在 25%、帧限流 350 mA，普通 USB 口可以带 48 颗。
+高电平稳定过阈值；灯带电源并 470~1000 µF 电解电容防爆闪拉低 USB 5 V。软件已把整体
+亮度限制在 25%、帧限流 350 mA，普通 USB 口可以带 48 颗。
+
+蜂鸣器为 `PA2 / TIM2_CH3` 推挽输出（`GPIO_Mode_AF_PP` + `TIM_OCMode_PWM1` +
+`TIM_OCPolarity_High`），高电平有效，不需要外部上拉。固件支持两种蜂鸣器，用
+`WSP_BUZZER_ACTIVE` 选择：
+
+| 类型             | 行为                                            | 构建                                                               |
+| ---------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
+| 无源（默认）     | 发声时输出音符频率的 50% 方波，音高由代码决定   | `sh tools/build.sh --tssop20 -DGAME_LEDS=64`                       |
+| 有源（自带振荡） | 发声时 PA2 常高，静音时低；音高由蜂鸣器自身决定 | `sh tools/build.sh --tssop20 -DGAME_LEDS=64 -DWSP_BUZZER_ACTIVE=1` |
+
+有源蜂鸣器直接由 3.3 V 引脚驱动可能偏小声；若是 5 V 器件，建议加三极管或使用低电平
+触发的模块。
 
 ## 玩法与按键
 
@@ -70,11 +82,94 @@ Strip_Games/
 ```sh
 sh tools/build.sh                 # LQFP48，默认 48 颗灯
 sh tools/build.sh -DGAME_SWITCH_MS=8000    # 切游戏双键长按改成 8 秒
-sh tools/build.sh --tssop20       # CH32X033 TSSOP20（仅编译期验证，暂无板）
+sh tools/build.sh --tssop20 -DGAME_LEDS=64 # CH32X033 TSSOP20（20 脚）
+sh tools/build.sh --tssop20 -DGAME_LEDS=64 -DWSP_BUZZER_ACTIVE=1  # 有源蜂鸣器
 sh tools/build.sh -DGAME_LEDS=30  # 换灯带长度（24..120 体验最好）
+sh tools/build.sh -DGAME_SELFTEST=1        # 硬件自检镜像（灯带渐变 + 蜂鸣器）
 sh tools/build.sh --no-pack       # 只出 elf/bin
 sh tools/build.sh --standalone    # 链接在 0x0，纯调试用（不经过 boot）
 ```
+
+### MounRiver Studio 工程
+
+目录中已提供 `.cproject` / `.project` / `.template`，可直接用 MRS 的
+`File → Import → Existing Projects into Workspace` 导入，工程名为 `Strip_Games`。
+工程内已固定：
+
+- `WSP_BOARD=WSP_BOARD_TSSOP20`
+- `GAME_LEDS=64`
+
+即 CH32X033 TSSOP20、64 颗 WS2812。`board_config.h` 的默认值仍是 LQFP48，只影响
+命令行构建；改封装或灯数时优先改 `.cproject` 的 Defined symbols。
+
+MRS 构建完成后会自动执行 Post-build steps（`tools/mrs_postbuild.py`），在 `obj/`
+生成：
+
+| 文件                       | 用途                         |
+| -------------------------- | ---------------------------- |
+| `obj/Strip_Games.hex/.bin` | 链接在 `0x2800` 的应用本体   |
+| `obj/strip_games.img`      | USB 升级用签名镜像           |
+| `obj/factory.bin`          | **调试器直接烧录的完整镜像** |
+
+`factory.bin` 需要 `../IAP_USB_SIGNED/build/boot/boot.bin`；若不存在，post-build 会
+打印提示并跳过。先编译 boot：
+
+```sh
+cd ../IAP_USB_SIGNED && sh tools/build.sh boot
+```
+
+也可以手动运行：
+
+```sh
+cd obj && python ../tools/mrs_postbuild.py
+```
+
+不用 MRS 时，命令行构建仍可用：
+
+```sh
+sh tools/build.sh --tssop20 -DGAME_LEDS=64
+```
+
+TSSOP20 的 WS2812 使用 PC18，与 SWDIO 复用：PIOC 要驱动灯带就必须关闭 SWJ。
+`board_config.h` 默认在上电后先保持 SWD 可用 2 秒，再释放引脚：
+
+```c
+#define WSP_SWJ_RELEASE_DELAY_MS  2000u
+```
+
+因此：
+
+- 上电/复位后有约 2 秒窗口可以 attach 调试器或重新烧录（boot 自身的 USB 窗口另计）
+- 窗口结束后 SWD 关闭，只能重新上电，或走 USB 升级
+- 设为 `0` 可立即接管引脚（灯带更快亮，但没有调试窗口）
+
+```sh
+sh tools/build.sh --tssop20 -DGAME_LEDS=64 -DWSP_SWJ_RELEASE_DELAY_MS=0
+```
+
+需要单步调试时仍建议使用 LQFP48（PC7，保留 SDI）或 `--standalone` 版本。
+
+### 产物命名
+
+`dist/` 下按「封装 + 灯数 + 变体」命名，避免烧错。游戏镜像的四组组合：
+
+| 按键（PA0/PA1）              | 蜂鸣器       | 文件                                             |
+| ---------------------------- | ------------ | ------------------------------------------------ |
+| 按下接 GND（默认，内部上拉） | 无源（默认） | `factory_tssop20_64led.bin`                      |
+| 按下接 GND                   | 有源         | `factory_tssop20_64led_buzzeractive.bin`         |
+| 高电平有效（板上有下拉电阻） | 无源         | `factory_tssop20_64led_btnhigh.bin`              |
+| 高电平有效                   | 有源         | `factory_tssop20_64led_btnhigh_buzzeractive.bin` |
+
+硬件自检镜像（不跑游戏/USB，上电先响两声，再 RGB 渐变 + 周期蜂鸣）：
+
+| 蜂鸣器 | 文件                                              |
+| ------ | ------------------------------------------------- |
+| 无源   | `factory_tssop20_64led_selftest.bin`              |
+| 有源   | `factory_tssop20_64led_selftest_buzzeractive.bin` |
+
+USB 升级镜像：`strip_games_tssop20_64led.img`；应用本体（不含 boot）：
+`strip_games_tssop20_64led.bin`。每多一个变体（`_btnhigh`/`_buzzeractive`）
+对应多一个 `.img`。
 
 `build/` 产物：
 
@@ -96,14 +191,17 @@ cd ../IAP_USB_SIGNED && sh tools/build.sh boot
 
 ```sh
 # 1) 调试器一次刷完（生产/换板）
-sh ../IAP_USB_SIGNED/tools/flash.sh factory build/factory.bin
+sh ../IAP_USB_SIGNED/tools/flash.sh factory dist/factory_tssop20_64led.bin
 
 # 2) 现场升级：app 已经在跑时，先回 boot
 python ../IAP_USB_SIGNED/tools/iap_flash.py --port COM62 --reboot-to-boot
 #   等 1A86:FE0E 变成 1A86:FE0D（COM 号通常会变）
-python ../IAP_USB_SIGNED/tools/iap_flash.py --port COM61 --image build/strip_games.img
+python ../IAP_USB_SIGNED/tools/iap_flash.py --port COM61 --image dist/strip_games_tssop20_64led.img
 
-# 3) 调游戏逻辑：不经过 boot，0x0 直接跑，可单步/断点
+# 3) 硬件自检：不跑游戏和 USB，只验证 PC18 灯带与蜂鸣器
+sh ../IAP_USB_SIGNED/tools/flash.sh factory dist/factory_tssop20_64led_selftest.bin
+
+# 4) 调游戏逻辑：不经过 boot，0x0 直接跑，可单步/断点
 sh tools/build.sh --standalone
 #   烧 build/strip_games_standalone.elf（会覆盖 boot，调完按 1) 刷回来）
 ```
@@ -112,6 +210,28 @@ sh tools/build.sh --standalone
 > 头页和 `0xF100` flag 页。调试器永远用 `factory.bin`，换应用走 USB。
 
 无按键升级手势：升级入口只有 USB 命令，按键只负责玩和切游戏。
+
+## 烧录后没反应
+
+按顺序排查：
+
+1. **看 USB**：应用正常运行时枚举为 `1A86:FE0E`（产品名 `Strip Games`）。
+   只看到 `1A86:FE0D` 说明还停在 boot，镜像没有被接受；什么设备都没有说明
+   固件没跑起来。
+2. **确认烧的是哪个文件**：调试器必须烧 `dist/factory_*.bin`（含 boot、头页和
+   flag 页），不能烧 `obj/Strip_Games.hex` 或 `strip_games_*.bin`（只有 app）。
+3. **PC18 是否被调试口占用**：WCH-Link 接着时 PC18 是 SWDIO。拔掉调试器再上电，
+   或者确认应用已过 2 秒释放窗口（`WSP_SWJ_RELEASE_DELAY_MS`）。
+4. **先刷自检镜像**：`factory_tssop20_64led_selftest.bin`（有源蜂鸣器选
+   `factory_tssop20_64led_selftest_buzzeractive.bin`）。它不上 USB、不跑游戏，
+   只做 RGB 渐变 + 蜂鸣器。能亮说明 PC18/灯带正常，问题在游戏或 USB；不亮则
+   查灯带供电/共地/DIN 接线。
+5. **蜂鸣器无声**：确认类型。无源蜂鸣器用默认镜像；有源蜂鸣器用
+   `factory_tssop20_64led_buzzeractive.bin`（或 `-DWSP_BUZZER_ACTIVE=1` 重新编译）。
+   5 V 蜂鸣器直接接 3.3 V 引脚也可能声音很小。
+6. **电源**：64 颗全亮瞬时电流大，USB 口或杜邦线压降过大时会复位或颜色异常。
+
+TSSOP20 上没有可用的调试串口（PB10 未引出），代码已把 `printf` 编译为空。
 
 ## USB 协议
 

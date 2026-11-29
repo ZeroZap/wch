@@ -44,6 +44,14 @@ void boot_usb_deinit(void)
     AFIO->CTLR &= ~USB_IOEN;
 }
 
+/* Internal pull-up is weak (~30-50k) and a floating pin or a debounce cap can
+ * take tens of ms to reach VDD.  Wait this long after enabling the pull-up
+ * before the first read, then require the pin to stay low for the whole sample
+ * window.  Without an external pull-up a 10 ms settle was not enough. */
+#ifndef BOOT_BUTTON_SETTLE_MS
+#define BOOT_BUTTON_SETTLE_MS   100u
+#endif
+
 uint8_t boot_button_held(void)
 {
 #if BOOT_BUTTON_STAY
@@ -57,13 +65,13 @@ uint8_t boot_button_held(void)
     g.GPIO_Mode = GPIO_Mode_IPU;
     GPIO_Init(BOOT_BUTTON_PORT, &g);
 
-    Delay_Ms(10);                       /* let the pull-up settle */
+    Delay_Ms(BOOT_BUTTON_SETTLE_MS);    /* let the weak pull-up charge the pin */
 
     if (GPIO_ReadInputDataBit(BOOT_BUTTON_PORT, BOOT_BUTTON_PIN) != 0) {
         return 0u;                      /* not pressed: the common case */
     }
 
-    /* confirm, so a glitch on a floating pin does not trap the bootloader */
+    /* confirm, so a settling pin does not trap the bootloader */
     for (i = 0u; i < 10u; i++) {
         if (GPIO_ReadInputDataBit(BOOT_BUTTON_PORT, BOOT_BUTTON_PIN) == 0) {
             low++;
@@ -71,7 +79,7 @@ uint8_t boot_button_held(void)
         Delay_Ms(5);
     }
 
-    return (low >= 8u) ? 1u : 0u;
+    return (low >= 10u) ? 1u : 0u;
 #else
     return 0u;
 #endif

@@ -1,5 +1,7 @@
 # build output
 build/
+obj/
+dist/
 tests/build/
 
 # host test binaries
