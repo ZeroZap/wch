@@ -1,0 +1,9 @@
+#define SIM_DEVICE_ID "evt-01"
+#define SIM_LANE_COUNTS {64, 0, 0, 0, 0, 0, 0, 0}
+#define SIM_USE_DHCP 0
+#define SIM_LOCAL_IP "192.168.1.50"
+#define SIM_BROKER_IP "192.168.1.100"
+#define SIM_BROKER_PORT 1883
+#define SIM_MQTT_USER NULL
+#define SIM_MQTT_PASSWORD NULL
+#define SIM_RESCAN_SECONDS 0u

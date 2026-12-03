@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFF2 SIM 卡条 · 网络连接总图</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eaf0f5; color:#172739; font:15px/1.55 Inter, "Microsoft YaHei", sans-serif; }
+  main { max-width:1530px; margin:auto; padding:24px; }
+  header { display:flex; flex-wrap:wrap; gap:12px 30px; align-items:end; justify-content:space-between; margin-bottom:16px; }
+  h1 { margin:0; font-size:clamp(20px,3vw,29px); line-height:1.2; }
+  p { margin:7px 0 0; }
+  header p, footer { color:#42556b; }
+  nav { display:flex; gap:6px; flex-wrap:wrap; }
+  .controls { display:flex; gap:8px 18px; flex-wrap:wrap; justify-content:space-between; margin-bottom:12px; }
+  button { padding:6px 11px; border:1px solid #a5b8c8; border-radius:5px; background:#fff; color:#183149; cursor:pointer; font:inherit; font-size:13px; }
+  button[aria-pressed="true"] { background:#1a3b57; border-color:#1a3b57; color:#fff; }
+  button:focus-visible { outline:3px solid #2189bf; outline-offset:2px; }
+  .board { overflow:auto; border:1px solid #b3c4d3; border-radius:9px; background:#fff; }
+  .board svg { width:100%; min-width:1090px; height:auto; }
+  g.dimmed { opacity:.19; }
+  .analysis { margin-top:16px; padding:16px 18px; background:#fff; border:1px solid #b3c4d3; border-radius:9px; }
+  .analysis h2 { margin:0 0 10px; font-size:18px; }
+  .analysis table { width:100%; border-collapse:collapse; text-align:left; }
+  .analysis th, .analysis td { padding:7px 10px; border-bottom:1px solid #d4dfe8; }
+  .analysis th { white-space:nowrap; vertical-align:top; }
+  .analysis p { margin-top:10px; }
+  footer { display:flex; gap:10px 24px; flex-wrap:wrap; margin-top:12px; font-size:13px; }
+  footer a { color:#164e80; }
+  @media print {
+    @page { size:A3 landscape; margin:8mm; }
+    body { background:#fff; }
+    main { width:100%; max-width:none; padding:0; }
+    nav { display:none; }
+    .board { overflow:visible; }
+    .board svg { min-width:0; width:100%; max-height:190mm; }
+    .analysis { margin-top:6px; padding:6px 10px; font-size:11px; }
+    .analysis h2, .analysis p { margin:4px 0; }
+    .analysis th, .analysis td { padding:4px 7px; }
+    g.dimmed { opacity:1; }
+  }
+</style>
+</head>
+<body><main>
+<header>
+  <div><h1>64 位 MFF2 卡条网络连接总图</h1>
+<p>J1 接主控板，J2 接第二条卡条，两条合计 128 位。</p></div>
+</header>
+<div class="controls">
+  <nav aria-label="高亮信号通路">
+    <button type="button" data-focus="all" aria-pressed="true">全部</button>
+    <button type="button" data-focus="dio" aria-pressed="false">DIO</button>
+    <button type="button" data-focus="rst" aria-pressed="false">RST</button>
+    <button type="button" data-focus="clk" aria-pressed="false">CLK</button>
+    <button type="button" data-focus="ctrl serial" aria-pressed="false">选卡与级联</button>
+    <button type="button" data-focus="power" aria-pressed="false">电源与地</button>
+  </nav>
+</div>
+<div class="board">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" role="img" aria-labelledby="diagram-title diagram-desc" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title id="diagram-title">64 位 MFF2 卡条网络连接总图</title>
+<desc id="diagram-desc">主控及级联接口，电源，时钟，两片 595，以及四组 DIO 和 RST 同步选通矩阵。</desc>
+<style>
+  svg { display:block; background:#fff; }
+  .sheet-bg { fill:#fff; }
+  .label, .heading, .sub, .mono, .section, .pin { fill:#172739; }
+  .label { font-size:13px; }
+  .heading { font-weight:700; font-size:16px; }
+  .sub { font-size:12px; fill:#42556b; }
+  .pin { font-size:11.5px; fill:#42556b; }
+  .mono { font-size:12px; font-family:Consolas, monospace; }
+  .section { font-size:13px; font-weight:700; fill:#334964; }
+  .block { fill:#f7fafc; stroke:#afc1d1; stroke-width:1.25; }
+  .connector { fill:#eaf0f6; stroke:#839ab0; }
+  .card { fill:#f0f6fb; stroke:#8ea8bd; }
+  .component { fill:#fff; stroke:#91a6b7; stroke-width:1.2; }
+  .optional { stroke-dasharray:5 3; }
+  .wire { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .bridge { fill:none; stroke:#fff; stroke-width:6; }
+  .wire.bus { stroke-width:3.2; }
+  .wire.power { stroke:#a25425; } .junction.power { fill:#a25425; }
+  .wire.clk { stroke:#15629f; } .junction.clk { fill:#15629f; }
+  .wire.dio { stroke:#05726e; } .junction.dio { fill:#05726e; }
+  .wire.rst { stroke:#b93648; } .junction.rst { fill:#b93648; }
+  .wire.ctrl { stroke:#7050a6; } .junction.ctrl { fill:#7050a6; }
+  .wire.serial { stroke:#3e5369; } .junction.serial { fill:#3e5369; }
+</style><rect class="sheet-bg" width="1440" height="1000"/>
+<defs>
+  <g id="slot-dio-pull-up">
+    <path class="wire dio" d="M1227 0 H1310 M1348 0 H1368"/>
+    <circle class="junction dio" cx="1265" cy="0" r="3.1"/>
+    <text x="1239" y="-8" class="pin">DIO (C7)</text>
+    <rect class="component" x="1310" y="-4" width="38" height="8" rx="1"/>
+    <text x="1329" y="-8" class="pin" text-anchor="middle">每槽 20 kΩ</text>
+    <text x="1372" y="4" class="pin">1.8 V</text>
+  </g>
+  <g id="slot-rst-pull-down">
+    <path class="wire rst" d="M1227 0 H1310 M1348 0 H1374 V4"/>
+    <circle class="junction rst" cx="1265" cy="0" r="3.1"/>
+    <text x="1239" y="-8" class="pin">RST (C2)</text>
+    <rect class="component" x="1310" y="-4" width="38" height="8" rx="1"/>
+    <text x="1329" y="-8" class="pin" text-anchor="middle">每槽 10 kΩ</text>
+    <path class="wire serial" d="M1368 4 H1380 M1370 8 H1378 M1372 12 H1376"/>
+  </g>
+</defs>
+<text x="26" y="29" class="section" text-anchor="start">卡条对外接口 · J1 / J2 · 单排 1×11 · 2.54 mm</text>
+<text x="920" y="311" class="section" text-anchor="start">四组 SIM 选通矩阵</text>
+<rect class="block connector" x="26" y="50" width="143" height="215" rx="7"/>
+<text x="38" y="71" class="heading" text-anchor="start">J1 主控 / 上游</text>
+<rect class="block connector" x="1270" y="50" width="144" height="215" rx="7"/>
+<text x="1282" y="71" class="heading" text-anchor="start">J2 下一级</text>
+<g data-net="power">
+<path class="wire serial" d="M169 92 H1270"/>
+<text x="40" y="96" class="pin">1 / 11 · GND</text>
+<text x="1283" y="96" class="pin">1 / 11 · GND</text>
+<path class="wire power" d="M169 110 H1270"/>
+<text x="40" y="114" class="pin">2 · VLOGIC</text>
+<text x="1283" y="114" class="pin">2 · VLOGIC</text>
+<text x="687" y="104" class="mono" text-anchor="middle">VLOGIC · 3.3 V</text>
+<path class="wire power" d="M169 130 H1270"/>
+<circle class="junction power" cx="198" cy="130" r="3.1"/>
+<path class="wire power" d="M198 130 V443 H801 V904"/>
+<text x="40" y="134" class="pin">7 · V_SIM</text>
+<text x="1283" y="134" class="pin">7 · V_SIM</text>
+<text x="687" y="124" class="mono" text-anchor="middle">V_SIM · 主控供 1.8 V</text>
+</g>
+<g data-net="dio">
+<path class="wire dio" d="M169 151 H1270"/>
+<path class="wire dio" d="M216 151 V437 M216 449 V519 H663"/>
+<circle class="junction dio" cx="216" cy="151" r="3.1"/>
+<text x="687" y="145" class="mono" text-anchor="middle">DIO · 1.8 V ↔</text>
+<text x="40" y="155" class="pin">10 · DIO</text>
+<text x="1283" y="155" class="pin">10 · DIO</text>
+</g>
+<g data-net="clk">
+<path class="wire clk " d="M169 173 H1270 M234 173 V370 H281"/>
+<circle class="junction clk" cx="234" cy="173" r="3.1"/>
+<text x="687" y="166" class="mono" text-anchor="middle">CLK_IN_1V8</text>
+<text x="40" y="177" class="pin">8 · CLK</text>
+<text x="1283" y="177" class="pin">8 · CLK</text>
+</g>
+<g data-net="ctrl">
+<path class="wire ctrl" d="M169 191 H1270 M315 191 V244 M533 191 V244"/>
+<path class="wire ctrl" d="M169 204 H1270 M329 204 V244 M547 204 V244"/>
+<path class="wire ctrl" d="M169 217 H1270 M343 217 V244 M561 217 V244"/>
+<circle class="junction ctrl" cx="315" cy="191" r="3.1"/>
+<circle class="junction ctrl" cx="533" cy="191" r="3.1"/>
+<circle class="junction ctrl" cx="329" cy="204" r="3.1"/>
+<circle class="junction ctrl" cx="547" cy="204" r="3.1"/>
+<circle class="junction ctrl" cx="343" cy="217" r="3.1"/>
+<circle class="junction ctrl" cx="561" cy="217" r="3.1"/>
+<text x="40" y="195" class="pin">4 · SHCP</text>
+<text x="40" y="208" class="pin">5 · RCLK</text>
+<text x="40" y="221" class="pin">6 · OE_N</text>
+<text x="1283" y="195" class="pin">4 · SHCP</text>
+<text x="1283" y="208" class="pin">5 · RCLK</text>
+<text x="1283" y="221" class="pin">6 · OE_N</text>
+</g>
+<g data-net="serial">
+<path class="wire serial " d="M169 252 H193 V268 H285 M461 268 H481 M658 268 H1246 V252 H1270"/>
+<text x="220" y="259" class="mono" text-anchor="start">DS_IN</text>
+<text x="675" y="259" class="mono" text-anchor="start">DS_OUT</text>
+<text x="40" y="251" class="pin" text-anchor="start">3  ·  DS_IN</text>
+<text x="1283" y="251" class="pin" text-anchor="start">3  ·  DS_OUT</text>
+</g>
+<text x="40" y="236" class="pin">9 · NC</text>
+<text x="1283" y="236" class="pin">9 · NC</text>
+<g data-net="ctrl">
+<path class="wire ctrl bus" d="M658 284 H850 V869"/>
+<text x="670" y="301" class="mono" text-anchor="start">A0–A3 · E0_N–E3_N</text>
+</g>
+<rect class="block " x="285" y="244" width="176" height="50" rx="7"/>
+<text x="297" y="265" class="heading" text-anchor="start">U74 · SN74HC595D</text>
+<text x="297" y="283" class="sub" text-anchor="start">保留原 32 位级联帧</text>
+<rect class="block " x="481" y="244" width="177" height="50" rx="7"/>
+<text x="493" y="265" class="heading" text-anchor="start">U1 · SN74HC595D</text>
+<text x="493" y="283" class="sub" text-anchor="start">地址与组使能</text>
+<text x="470" y="237" class="pin" text-anchor="middle">LOCAL_SER · 串接</text>
+<g data-net="clk">
+<path class="wire clk " d="M281 370 H306 M414 370 H468 M281 370 V337 H306 M414 337 H468 V370 H489 M543 370 H569 V387 H755 V880"/>
+<circle class="junction clk" cx="281" cy="370" r="3.1"/>
+<circle class="junction clk" cx="468" cy="370" r="3.1"/>
+<rect class="component optional" x="306" y="324" width="108" height="26" rx="4"/>
+<text x="360" y="341" class="mono" text-anchor="middle">U75 · 1G17</text>
+<rect class="component " x="306" y="357" width="108" height="26" rx="4"/>
+<text x="360" y="374" class="mono" text-anchor="middle">R79 · 0 Ω</text>
+<rect class="component " x="489" y="357" width="54" height="26" rx="4"/>
+<text x="516" y="374" class="mono" text-anchor="middle">R80</text>
+<text x="585" y="381" class="mono" text-anchor="start">CLK · 1.8 V</text>
+<text x="493" y="393" class="mono" text-anchor="start">33 Ω</text>
+<text x="286" y="405" class="sub" text-anchor="start">默认贴 R79。选装 U75 时装 C79，并取下 R79。</text>
+</g>
+<g data-net="power">
+<text x="452" y="432" class="mono" text-anchor="start">V_SIM · 1.8 V</text>
+</g>
+<g data-net="dio">
+<path class="bridge" d="M216 437 Q229 443 216 449"/>
+<path class="wire dio" d="M216 437 Q229 443 216 449"/>
+<path class="bridge" d="M663 437 Q676 443 663 449"/>
+<path class="wire dio" d="M663 369 V437 Q676 443 663 449 V825"/>
+<text x="532" y="509" class="mono" text-anchor="start">MODULE_IO</text>
+<circle class="junction dio" cx="663" cy="519" r="3.1"/>
+</g>
+<g data-net="rst">
+<path class="wire rst" d="M711 396 V852"/>
+<g>
+<path class="wire rst" d="M692 443 V480 H711"/>
+<circle class="junction power" cx="692" cy="443" r="3.1"/>
+<circle class="junction rst" cx="711" cy="480" r="3.1"/>
+<text x="681" y="468" class="pin" text-anchor="end">V_SIM → RST 开关公共端</text>
+</g>
+</g>
+<rect class="block " x="920" y="323" width="195" height="96" rx="7"/>
+<text x="932" y="344" class="heading" text-anchor="start">Bank 0 · 16 选 1</text>
+<rect class="block card" x="1227" y="323" width="187" height="137" rx="7"/>
+<text x="1239" y="344" class="heading" text-anchor="start">SIM00–SIM15</text>
+<g data-net="dio">
+<path class="wire dio " d="M663 369 H920"/>
+<circle class="junction dio" cx="663" cy="369" r="3.1"/>
+<text x="926" y="371" class="mono" text-anchor="start">U2 · 4067 DIO</text>
+<path class="wire dio bus" d="M1115 369 H1227"/>
+<text x="1125" y="362" class="mono" text-anchor="start">IO[0–15]</text>
+<use href="#slot-dio-pull-up" y="369"/>
+</g>
+<g data-net="rst">
+<path class="wire rst " d="M711 396 H920"/>
+<circle class="junction rst" cx="711" cy="396" r="3.1"/>
+<text x="926" y="397" class="mono" text-anchor="start">U3 · 4067 RST</text>
+<path class="wire rst bus" d="M1115 396 H1227"/>
+<text x="1125" y="389" class="mono" text-anchor="start">RST[0–15]</text>
+<use href="#slot-rst-pull-down" y="396"/>
+</g>
+<g data-net="ctrl">
+<path class="wire ctrl bus" d="M850 413 H920"/>
+<circle class="junction ctrl" cx="850" cy="413" r="3.1"/>
+<text x="910" y="409" class="mono" text-anchor="end">A0–A3 · E0_N</text>
+</g>
+<g data-net="clk">
+<path class="wire clk " d="M755 424 H1227"/>
+<circle class="junction clk" cx="755" cy="424" r="3.1"/>
+<text x="1125" y="419" class="mono" text-anchor="start">CLK</text>
+<text x="1239" y="428" class="pin" text-anchor="start">CLK (C3)</text>
+</g>
+<g data-net="power">
+<path class="wire power " d="M801 448 H1227"/>
+<circle class="junction power" cx="801" cy="448" r="3.1"/>
+<text x="1125" y="443" class="mono" text-anchor="start">V_SIM</text>
+<text x="1239" y="452" class="pin" text-anchor="start">VCC (C1)</text>
+</g>
+<rect class="block " x="920" y="475" width="195" height="96" rx="7"/>
+<text x="932" y="496" class="heading" text-anchor="start">Bank 1 · 16 选 1</text>
+<rect class="block card" x="1227" y="475" width="187" height="137" rx="7"/>
+<text x="1239" y="496" class="heading" text-anchor="start">SIM16–SIM31</text>
+<g data-net="dio">
+<path class="wire dio " d="M663 521 H920"/>
+<circle class="junction dio" cx="663" cy="521" r="3.1"/>
+<text x="926" y="523" class="mono" text-anchor="start">U20 · 4067 DIO</text>
+<path class="wire dio bus" d="M1115 521 H1227"/>
+<text x="1125" y="514" class="mono" text-anchor="start">IO[0–15]</text>
+<use href="#slot-dio-pull-up" y="521"/>
+</g>
+<g data-net="rst">
+<path class="wire rst " d="M711 548 H920"/>
+<circle class="junction rst" cx="711" cy="548" r="3.1"/>
+<text x="926" y="549" class="mono" text-anchor="start">U21 · 4067 RST</text>
+<path class="wire rst bus" d="M1115 548 H1227"/>
+<text x="1125" y="541" class="mono" text-anchor="start">RST[0–15]</text>
+<use href="#slot-rst-pull-down" y="548"/>
+</g>
+<g data-net="ctrl">
+<path class="wire ctrl bus" d="M850 565 H920"/>
+<circle class="junction ctrl" cx="850" cy="565" r="3.1"/>
+<text x="910" y="561" class="mono" text-anchor="end">A0–A3 · E1_N</text>
+</g>
+<g data-net="clk">
+<path class="wire clk " d="M755 576 H1227"/>
+<circle class="junction clk" cx="755" cy="576" r="3.1"/>
+<text x="1125" y="571" class="mono" text-anchor="start">CLK</text>
+<text x="1239" y="580" class="pin" text-anchor="start">CLK (C3)</text>
+</g>
+<g data-net="power">
+<path class="wire power " d="M801 600 H1227"/>
+<circle class="junction power" cx="801" cy="600" r="3.1"/>
+<text x="1125" y="595" class="mono" text-anchor="start">V_SIM</text>
+<text x="1239" y="604" class="pin" text-anchor="start">VCC (C1)</text>
+</g>
+<rect class="block " x="920" y="627" width="195" height="96" rx="7"/>
+<text x="932" y="648" class="heading" text-anchor="start">Bank 2 · 16 选 1</text>
+<rect class="block card" x="1227" y="627" width="187" height="137" rx="7"/>
+<text x="1239" y="648" class="heading" text-anchor="start">SIM32–SIM47</text>
+<g data-net="dio">
+<path class="wire dio " d="M663 673 H920"/>
+<circle class="junction dio" cx="663" cy="673" r="3.1"/>
+<text x="926" y="675" class="mono" text-anchor="start">U38 · 4067 DIO</text>
+<path class="wire dio bus" d="M1115 673 H1227"/>
+<text x="1125" y="666" class="mono" text-anchor="start">IO[0–15]</text>
+<use href="#slot-dio-pull-up" y="673"/>
+</g>
+<g data-net="rst">
+<path class="wire rst " d="M711 700 H920"/>
+<circle class="junction rst" cx="711" cy="700" r="3.1"/>
+<text x="926" y="701" class="mono" text-anchor="start">U39 · 4067 RST</text>
+<path class="wire rst bus" d="M1115 700 H1227"/>
+<text x="1125" y="693" class="mono" text-anchor="start">RST[0–15]</text>
+<use href="#slot-rst-pull-down" y="700"/>
+</g>
+<g data-net="ctrl">
+<path class="wire ctrl bus" d="M850 717 H920"/>
+<circle class="junction ctrl" cx="850" cy="717" r="3.1"/>
+<text x="910" y="713" class="mono" text-anchor="end">A0–A3 · E2_N</text>
+</g>
+<g data-net="clk">
+<path class="wire clk " d="M755 728 H1227"/>
+<circle class="junction clk" cx="755" cy="728" r="3.1"/>
+<text x="1125" y="723" class="mono" text-anchor="start">CLK</text>
+<text x="1239" y="732" class="pin" text-anchor="start">CLK (C3)</text>
+</g>
+<g data-net="power">
+<path class="wire power " d="M801 752 H1227"/>
+<circle class="junction power" cx="801" cy="752" r="3.1"/>
+<text x="1125" y="747" class="mono" text-anchor="start">V_SIM</text>
+<text x="1239" y="756" class="pin" text-anchor="start">VCC (C1)</text>
+</g>
+<rect class="block " x="920" y="779" width="195" height="96" rx="7"/>
+<text x="932" y="800" class="heading" text-anchor="start">Bank 3 · 16 选 1</text>
+<rect class="block card" x="1227" y="779" width="187" height="137" rx="7"/>
+<text x="1239" y="800" class="heading" text-anchor="start">SIM48–SIM63</text>
+<g data-net="dio">
+<path class="wire dio " d="M663 825 H920"/>
+<circle class="junction dio" cx="663" cy="825" r="3.1"/>
+<text x="926" y="827" class="mono" text-anchor="start">U56 · 4067 DIO</text>
+<path class="wire dio bus" d="M1115 825 H1227"/>
+<text x="1125" y="818" class="mono" text-anchor="start">IO[0–15]</text>
+<use href="#slot-dio-pull-up" y="825"/>
+</g>
+<g data-net="rst">
+<path class="wire rst " d="M711 852 H920"/>
+<circle class="junction rst" cx="711" cy="852" r="3.1"/>
+<text x="926" y="853" class="mono" text-anchor="start">U57 · 4067 RST</text>
+<path class="wire rst bus" d="M1115 852 H1227"/>
+<text x="1125" y="845" class="mono" text-anchor="start">RST[0–15]</text>
+<use href="#slot-rst-pull-down" y="852"/>
+</g>
+<g data-net="ctrl">
+<path class="wire ctrl bus" d="M850 869 H920"/>
+<circle class="junction ctrl" cx="850" cy="869" r="3.1"/>
+<text x="910" y="865" class="mono" text-anchor="end">A0–A3 · E3_N</text>
+</g>
+<g data-net="clk">
+<path class="wire clk " d="M755 880 H1227"/>
+<circle class="junction clk" cx="755" cy="880" r="3.1"/>
+<text x="1125" y="875" class="mono" text-anchor="start">CLK</text>
+<text x="1239" y="884" class="pin" text-anchor="start">CLK (C3)</text>
+</g>
+<g data-net="power">
+<path class="wire power " d="M801 904 H1227"/>
+<circle class="junction power" cx="801" cy="904" r="3.1"/>
+<text x="1125" y="899" class="mono" text-anchor="start">V_SIM</text>
+<text x="1239" y="908" class="pin" text-anchor="start">VCC (C1)</text>
+</g>
+<text x="246" y="758" class="label" text-anchor="start">每颗 SIM 的 GND（C5）接公共地</text>
+<text x="246" y="783" class="label" text-anchor="start">每颗 SIM 的 VCC 放 100 nF 到 GND</text>
+<text x="246" y="808" class="label" text-anchor="start">每路 UART 一次只使能一个组和一个槽位</text>
+<text x="246" y="833" class="label" text-anchor="start">未选中的卡有公共 CLK，RST 由自身 10 kΩ 电阻拉低</text>
+<text x="26" y="977" class="sub" text-anchor="start">实心圆表示支路接点。粗线表示多条并行导线或 16 路槽位信号。虚线框表示选装。</text>
+</svg>
+</div>
+<section class="analysis" aria-labelledby="analysis-title">
+  <h2 id="analysis-title">卡条接口与装配</h2>
+  <table>
+    <tbody>
+      <tr><th scope="row">CLK · 第 8 脚</th><td>主控输出 1.8 V。默认贴 R79（0 Ω）。选装 U75 与 C79 时取下 R79。两种装配都经过 R80（33 Ω），扇出到 64 颗 SIM。</td></tr>
+      <tr><th scope="row">DIO · 第 10 脚</th><td>每颗 SIM 的 C7 在单卡电路内通过 20 kΩ 上拉到 1.8 V V_SIM。4067 禁用时 C7 仍保持上拉，公共端 MODULE_IO 与各槽隔离。单条及级联卡条均实装各槽的上拉。Class C 参考值为 20 kΩ，最终阻值以实测边沿和低电平为准。 <a href="https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/17.01.00_60/ts_102221v170100p.pdf#page=32">ETSI TS 102 221 §5.3.4</a></td></tr>
+      <tr><th scope="row">RST · 随 4067 选通</th><td>每颗 SIM 的 C2 脚与 4067 的对应通道相连，并各用一颗 10 kΩ 电阻接地。禁用时，4067 隔开公共端和各槽，下拉使各槽保持复位。正式板的 RST 公共端固定接 1.8 V V_SIM，选通时将目标卡的 C2 拉高。J1/J2 第 9 脚为 NC。 <a href="https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/17.01.00_60/ts_102221v170100p.pdf#page=31">ETSI TS 102 221 §5.3.2</a></td></tr>
+      <tr><th scope="row">供电 · 第 7、2、1/11 脚</th><td>主控板稳压后从 J1 第 7 脚送入 1.8 V V_SIM，直接给 SIM 和选贴缓冲器供电，并经 J2 第 7 脚传到下一级。第 2 脚的 3.3 V 供 595 和 4067。第 1、11 脚共地。</td></tr>
+    </tbody>
+  </table>
+  <p>正式板的固件时序为先禁用所有组并设好槽位地址，确认供电、CLK 和复位低电平时间满足卡片要求，再开启 UART 接收。使能目标组时解除复位并开始等待 ATR。读完先禁用该组，让 RST 回到低电平，再切换地址。</p>
+</section>
+<footer>
+<span>第 7 脚输入 1.8 V。实卡时序待验证。</span>
+<a href="sim_strip.kicad_pro">KiCad 工程</a>
+<a href="README.md">装配说明</a>
+</footer>
+</main>
+<script>
+  const buttons = document.querySelectorAll("button[data-focus]");
+  const paths = document.querySelectorAll("g[data-net]");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.focus.split(" ");
+      for (const item of buttons) {
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      for (const path of paths) {
+        path.classList.toggle("dimmed", !selected.includes("all") && !selected.includes(path.dataset.net));
+      }
+    });
+  }
+</script>
+</body>
+</html>

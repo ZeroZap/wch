@@ -1,0 +1,9 @@
+/* lane, USART, data port/bit, RCLK port/bit */
+SIM_PIN(0, USART1, A, 9, D, 3)
+SIM_PIN(1, USART2, A, 2, D, 4)
+SIM_PIN(2, USART3, B, 10, D, 5)
+SIM_PIN(3, USART4, C, 10, D, 6)
+SIM_PIN(4, USART5, C, 12, D, 7)
+SIM_PIN(5, USART6, C, 0, C, 7)
+SIM_PIN(6, USART7, C, 2, C, 8)
+SIM_PIN(7, USART8, C, 4, C, 9)

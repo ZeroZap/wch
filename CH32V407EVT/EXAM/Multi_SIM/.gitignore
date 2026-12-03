@@ -1,0 +1,7 @@
+/build/
+/obj/
+__pycache__/
+*.sqlite3*
+*.kicad_prl
+*-backups/
+firmware/site_config.h
