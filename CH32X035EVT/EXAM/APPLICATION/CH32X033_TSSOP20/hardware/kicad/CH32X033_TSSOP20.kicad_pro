@@ -1,0 +1,24 @@
+{
+  "board": {},
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "CH32X033_TSSOP20.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {},
+  "pcbnew": {},
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "721831d4-c684-4616-9a69-58a29f2456e7",
+      "CH32X033_TSSOP20.kicad_sch"
+    ]
+  ],
+  "text_variables": {}
+}

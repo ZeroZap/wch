@@ -1,0 +1,18 @@
+ref,value,footprint,qty,note
+U1,CH32X033F8P6,TSSOP20,1,主控
+U2,HT7533-3.3,SOT-89,1,3.3V LDO（选贴，5V 直供时 DNP）
+U3,CH412K,SOT-23-6,1,USB ESD 保护（选贴）
+F1,500mA 自恢复保险丝,1206,1,USB 输入保护
+J1,USB-C 16P,USB-C,1,供电 + 下载
+P1,排针 8x2,2.54,1,左侧引出
+P2,排针 8x2,2.54,1,右侧引出
+S1,轻触按键 6x6,6x6,1,RST
+S2,轻触按键 6x6,6x6,1,KEY
+S4,轻触按键 6x6,6x6,1,BOOT（选贴）
+LED,发光管 0805,0805,1,用户 LED（选贴）
+R,1k,0603,1,LED 限流（选贴）
+R,22R,0402,2,USB D+/D- 串联
+R,5.1k,0402,2,USB-C CC 下拉
+R,10k,0402,1,RST 上拉
+C,100nF,0402,2,VDD 去耦 + RST
+C,10uF,0603,1,VDD 储能

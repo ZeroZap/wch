@@ -1,0 +1,6 @@
+build/
+tools/__pycache__/
+.hq/
+*.pyc
+*.lck
+*.kicad_prl
