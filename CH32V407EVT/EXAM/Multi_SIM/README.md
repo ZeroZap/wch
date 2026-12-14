@@ -1,6 +1,6 @@
 # CH32V407 EVT 多路 SIM 读卡
 
-工程面向 CH32V407VET6 和 CH32V407VET-R0 评估板。卡片信息限 **ICCID 与 IMSI**。固件按槽读取 T=0 直约定 SIM／USIM，将结果通过板载 RJ45 直接发给 MQTT 3.1.1 Broker。
+硬件采用 1.8 V MFF2 卡条，配套 CH32V407RET6／CH32V467RET6 正式主控或 RET-R0 EVT 转接板。卡片信息限 **ICCID 与 IMSI**。现有固件面向 CH32V407VET6，按槽读取 T=0 直约定 SIM／USIM，并通过板载 RJ45 将结果发给 MQTT 3.1.1 Broker。RET6 引脚和 MFF2 选卡时序待适配。
 
 | 配置 | 实装 | 一路上传条数 |
 | --- | --- | --- |
@@ -8,22 +8,22 @@
 | 基础 | 每路一块 64 槽模组，最多八路 | 64 |
 | 扩展 | 每路两块相同模组，最多八路 | 128 |
 
-官方 EVT 通过排针线束直接为卡条提供 5 V、3.3 V、控制信号和 USART 单线 I/O。每条 64 槽卡条用一位拨码统一设定电压，两条相同卡条可接成 128 槽。每路选择和复位独立，允许同时等待各路卡片响应。槽号和通道号从零开始。
+每路 UART 接一条 64 位卡条，可通过排针级联第二条，扩展到每路 128 位。主控提供 3.3 V 逻辑电源、1.8 V SIM 电源和 1.8 V CLK／DIO。各路可独立选卡并等待卡片响应。槽号和通道号从零开始。
 
 ## 工程入口
 
 - [工作原理（纯文字版）](PRINCIPLES.md)
 - [开发与烧录计划](DEVELOPMENT.md)
-- [硬件接线与供电](hardware/README.md)
-- [官方 EVT 接线图](hardware/evt_carrier.kicad_pro)
-- [可级联 64 槽卡条原理图](hardware/sim_module.kicad_pro)
-- [64 位 MFF2 贴片版 PCB，固定 1.8 V](hardware/mff2/README.md)
+- [硬件工程索引](hardware/README.md)
+- [64 位 MFF2 卡条工程及 PCB](hardware/mff2/sim_strip.kicad_pro)
+- [CH32V407RET-R0 EVT 转接板原理图](hardware/ret_controller/ret_evt_adapter.kicad_pro)
+- [CH32V407RET6／CH32V467RET6 正式主控板原理图](hardware/ret_controller/ret_controller.kicad_pro)
 - [MounRiver 工程](Multi_SIM.wvproj)
 - [验收步骤](tests/ACCEPTANCE.md)
 
 ## 构建固件
 
-需要 Python 3.12+ 和 WCH RISC-V GCC 15。命令在本目录执行。把 [配置示例](firmware/site_config.example.h) 复制为本地的 `firmware/site_config.h`，填写唯一 `SIM_DEVICE_ID`、IPv4 网络和 Broker。默认启用 USART1 的 64 槽，静态地址为 `192.168.1.50`，Broker 为 `192.168.1.100:1883`。只验证一组时把该路改为 16，级联两条时改为 128。卡座版断电后通过拨码选电压。MFF2 贴片版使用固定 1.8 V。
+需要 Python 3.12+ 和 WCH RISC-V GCC 15。命令在本目录执行。把 [配置示例](firmware/site_config.example.h) 复制为本地的 `firmware/site_config.h`，填写唯一 `SIM_DEVICE_ID`、IPv4 网络和 Broker。默认启用 USART1 的 64 槽，静态地址为 `192.168.1.50`，Broker 为 `192.168.1.100:1883`。只验证一组时把该路改为 16，级联两条时改为 128。
 
 ~~~powershell
 python tools/build.py --gcc 'C:\path\to\riscv32-wch-elf-gcc.exe'

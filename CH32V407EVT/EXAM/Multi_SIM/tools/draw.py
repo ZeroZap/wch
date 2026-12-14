@@ -47,7 +47,6 @@ def part(key, ref, left, right, footprint="", datasheet="", value=None):
 SO16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 SO24 = "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
 SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
-SOT23_6 = "Package_TO_SOT_SMD:SOT-23-6"
 
 part("SN74HC595D", "U", "14:SER:i 11:SRCLK:i 12:RCLK:i 13:OE_N:i 10:SRCLR_N:i 16:VCC:v 8:GND:v",
      "15:QA:t 1:QB:t 2:QC:t 3:QD:t 4:QE:t 5:QF:t 6:QG:t 7:QH:t 9:QH_SER:o",
@@ -58,47 +57,15 @@ part("CD74HC4067M", "U", "1:COM:b 10:A0:i 11:A1:i 14:A2:i 13:A3:i 15:E_N:i 24:VC
      SO24, "https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf")
 ref, left, right, footprint, datasheet, value = LIB["CD74HC4067M"]
 LIB["CD74HC4067M_PassiveCOM"] = (ref, [("1", "COM", "passive"), *left[1:]], right, footprint, datasheet, value)
-part("CD74HC4514M", "U", "2:A0:i 3:A1:i 21:A2:i 22:A3:i 23:E_N:i 1:LE:i 24:VCC:v 12:GND:v",
-     " ".join(f"{n}:Y{i}:o" for i, n in enumerate([11, 9, 10, 8, 7, 6, 5, 4,
-                                                  18, 17, 20, 19, 14, 13, 16, 15])),
-     SO24, "https://www.ti.com/lit/ds/symlink/cd74hc4514.pdf")
-# SCL pins are strapped to ground as prescribed for the unused channel.
-part("TCA9517ADGK", "U", "1:VCCA:v 2:SCLA:p 3:SDAA:b 4:GND:v",
-     "8:VCCB:v 7:SCLB:p 6:SDAB:b 5:EN:i", "Package_SO:VSSOP-8_3x3mm_P0.65mm",
-     "https://www.ti.com/lit/ds/symlink/tca9517a.pdf")
-part("TPS2116DRL", "U", "3:VIN1:v 6:VIN2:v 4:PR1:i 5:MODE:i 1:GND:v",
-     "2:VOUT:s 7:VOUT:p 8:ST:o", "Package_TO_SOT_SMD:SOT-583-8",
-     "https://www.ti.com/lit/ds/symlink/tps2116.pdf")
-part("TPS22919DCK", "U", "1:VIN:v 3:ON:i 2:GND:v", "6:OUT:s 5:QOD:p 4:NC:n",
-     "Package_TO_SOT_SMD:SOT-363_SC-70-6", "https://www.ti.com/lit/ds/symlink/tps22919.pdf")
-for voltage in ("18", "30"):
-    part(f"TLV755{voltage}PDBV", "U", "1:VIN:v 3:EN:i 2:GND:v", "5:OUT:s 4:NC:n", SOT23_5,
-         "https://www.ti.com/lit/ds/symlink/tlv755p.pdf")
-part("SN74LVC1G04DBV", "U", "2:A:i 5:VCC:v 3:GND:v", "4:Y:o 1:NC:n", SOT23_5)
 part("SN74LVC1G17DBV", "U", "2:A:i 5:VCC:v 3:GND:v", "4:Y:o 1:NC:n", SOT23_5)
-part("SN74LVC1G08DBV", "U", "1:A:i 2:B:i 5:VCC:v 3:GND:v", "4:Y:o", SOT23_5)
-part("SN74LVC1G74DCT", "U", "1:CLK:i 2:D:i 6:CLR_N:i 7:PRE_N:i 8:VCC:v 4:GND:v",
-     "5:Q:o 3:Q_N:o", "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
-     "https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf")
-part("SN74LVC2G125DCT", "U", "1:OE1_N:i 2:IN1:i 7:OE2_N:i 6:IN2:i 8:VCC:v 4:GND:v",
-     "3:OUT1:t 5:OUT2:t", "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
-     "https://www.ti.com/lit/ds/symlink/sn74lvc2g125.pdf")
-part("2N7002", "Q", "1:G:i", "3:D:p 2:S:p", "Package_TO_SOT_SMD:SOT-23")
 part("R", "R", "1:1:p", "2:2:p", "Resistor_SMD:R_0603_1608Metric")
 part("C", "C", "1:1:p", "2:2:p", "Capacitor_SMD:C_0603_1608Metric")
 part("TVS", "D", "1:IO:p", "2:GND:p", value="TPD1E05U06DPY")
 part("TestPoint", "TP", "1:TP:p", "", "TestPoint:TestPoint_Pad_D1.5mm")
-part("NanoSIM", "J", "1:C1_VCC:p 2:C2_RST:p 3:C3_CLK:p 5:C5_GND:p", "7:C7_IO:p 6:C6_VPP:p SH:SH:p",
-     value="Nano-SIM 6-contact")
 part("MFF2", "U", "8:C1_VCC:p 7:C2_RST:p 6:C3_CLK:p 1:C5_GND:p",
      "3:C7_IO:p 5:C4_NC:p 2:C6_NC:p 4:C8_NC:p 9:EP:p",
      "MultiSIM:MFF2_6x5mm_Reference", value="MFF2 UICC (reference package)")
-part("DIP_SPST", "SW", "1:1:p", "2:2:p",
-     "Button_Switch_THT:SW_DIP_SPSTx01_Slide_6.7x4.1mm_W7.62mm_P2.54mm_LowProfile",
-     value="DIP OFF 1.8 V / ON 3.0 V")
-
-CABLE = "1:GND 2:VLOGIC 3:SER 4:SHCP 5:RCLK 6:OE_N 7:EVT5V 8:CLK_IN 9:KEY 10:UART_IO 11:GND"
-STRIP_CABLE = CABLE.replace("EVT5V", "V_SIM").replace("CLK_IN", "CLK_IN_1V8").replace("UART_IO", "MODULE_IO")
+STRIP_CABLE = "1:GND 2:VLOGIC 3:SER 4:SHCP 5:RCLK 6:OE_N 7:V_SIM 8:CLK_IN_1V8 9:KEY 10:MODULE_IO 11:GND"
 
 
 def connector(key, spec, source=(), footprint="", value=None):
@@ -108,22 +75,8 @@ def connector(key, spec, source=(), footprint="", value=None):
 
 
 header11 = "Connector_PinHeader_2.54mm:PinHeader_1x11_P2.54mm_Vertical"
-connector("SIM_OUT", CABLE, footprint=header11)
-connector("SIM_IN", CABLE, ("1", "2", "7"), footprint=header11)
 connector("STRIP_OUT", STRIP_CABLE, footprint=header11)
 connector("STRIP_IN", STRIP_CABLE, ("1", "2", "7"), footprint=header11)
-
-EVT = {
-    "P7": {1: "EVT5V", 2: "EVT5V", 14: "PC0", 16: "PC2", 21: "PA2", 27: "PC4"},
-    "P8": {9: "PC6", 10: "PC7", 11: "PC8", 12: "PC9", 14: "PA9", 21: "PC10",
-           23: "PC12", 24: "PD0", 27: "PD3", 28: "PD4", 29: "PD5", 30: "PD6"},
-    "P9": {8: "PB10", 12: "PB13", 14: "PB15", 22: "VLOGIC", 27: "GND"},
-    "P12": {1: "PD7"},
-}
-for name, pin_map in EVT.items():
-    connector(name, " ".join(f"{number}:{net}" for number, net in pin_map.items()),
-              value=f"EVT {name} breakout")
-
 
 def pin_positions(key):
     _, left, right, *_ = LIB[key]
@@ -213,8 +166,7 @@ def sr(sheet, x, y, serial, qout):
 
 
 def cable(sheet, key, x, y, value, **changes):
-    spec = STRIP_CABLE if key in ("STRIP_IN", "STRIP_OUT") else CABLE
-    nets = {token.split(":")[1]: token.split(":")[1] for token in spec.split()}
+    nets = {name: name for _, name, _ in LIB[key][1]}
     nets.update(KEY=None, **changes)
     sheet.add(key, x, y, nets, value)
 
@@ -223,86 +175,40 @@ def use(signal, kind="input"):
     return signal, kind
 
 
-def make_design(mff2=False):
-    slot = Sheet("sim_card" if mff2 else "slot", "MFF2 UICC | Class C, 1.8 V" if mff2 else "Nano-SIM slot | Class B/C")
-    slot.labels = [use(n) for n in (("V_SIM", "CLK", "RST", "GND") if mff2 else
-                                  ("V_SIM", "SLOT_EN", "CLK_BUF", "RST_BUF", "GND"))] + [
-        use("IO", "bidirectional")]
-    if not mff2:
-        populate_switched_slot(slot)
-        slot.add("NanoSIM", 240, 55, {
-            "C1_VCC": "CARD_VCC", "C2_RST": "CARD_RST", "C3_CLK": "CARD_CLK",
-            "C5_GND": "GND", "C7_IO": "IO", "C6_VPP": None, "SH": "GND"})
-    common = {"C1_VCC": "V_SIM" if mff2 else "CARD_VCC",
-              "C2_RST": "RST" if mff2 else "CARD_RST",
-              "C3_CLK": "CLK" if mff2 else "CARD_CLK", "C5_GND": "GND", "C7_IO": "IO"}
-    if mff2:
-        slot.add("MFF2", 240, 55, common | {"C4_NC": None, "C6_NC": None, "C8_NC": None, "EP": None})
-        slot.cap(136, 45, "V_SIM")
-        slot.res(136, 62, "RST", "GND", "10k")
-        slot.add("TVS", 243, 76, {"IO": "IO", "GND": "GND"})
-        slot.notes = [(35, 130, "V_SIM and CLK are shared. The pull-down holds this SIM in reset when deselected."),
-                      (35, 136, "MFF2 package pin 1 is C5 (GND). Verify land pattern and EP using the ordered part.")]
-    return make_strip(mff2, slot)
+def make_strip():
+    slot = Sheet("sim_card", "MFF2 UICC | Class C, 1.8 V")
+    slot.labels = [use(n) for n in ("V_SIM", "CLK", "RST", "GND")] + [use("IO", "bidirectional")]
+    slot.add("MFF2", 240, 55, {
+        "C1_VCC": "V_SIM", "C2_RST": "RST", "C3_CLK": "CLK", "C5_GND": "GND", "C7_IO": "IO",
+        "C4_NC": None, "C6_NC": None, "C8_NC": None, "EP": None})
+    slot.cap(136, 45, "V_SIM")
+    slot.res(136, 62, "RST", "GND", "10k")
+    slot.add("TVS", 243, 76, {"IO": "IO", "GND": "GND"})
+    slot.notes = [(35, 130, "V_SIM and CLK are shared. The pull-down holds this SIM in reset when deselected."),
+                  (35, 136, "MFF2 package pin 1 is C5 (GND). Verify land pattern and EP using the ordered part.")]
 
-
-def populate_switched_slot(slot):
-    slot.add("TPS22919DCK", 72, 40, {
-        "VIN": "V_SIM", "ON": "SLOT_EN", "GND": "GND", "OUT": "CARD_VCC", "QOD": "CARD_VCC", "NC": None})
-    slot.add("SN74LVC2G125DCT", 72, 77, {
-        "OE1_N": "GND", "IN1": "CLK_BUF", "OE2_N": "GND", "IN2": "RST_BUF", "VCC": "CARD_VCC",
-        "GND": "GND", "OUT1": "CLK_OUT", "OUT2": "RST_OUT"})
-    slot.cap(136, 33, "V_SIM")
-    slot.cap(136, 45, "CARD_VCC", "100nF")
-    slot.cap(136, 57, "CARD_VCC", "1uF")
-    slot.res(136, 76, "CLK_OUT", "CARD_CLK", "33R")
-    slot.res(136, 88, "RST_OUT", "CARD_RST", "33R")
-    slot.res(136, 100, "CARD_CLK", "GND", "47k")
-    slot.res(136, 112, "CARD_RST", "GND", "47k")
-    for n, net in enumerate(("CARD_VCC", "CARD_RST", "CARD_CLK", "IO")):
-        slot.add("TVS", 243, 76 + n * 10, {"IO": net, "GND": "GND"})
-    slot.notes = [(35, 130, "The slot buffer uses the switched card voltage. Inputs must tolerate 3.3 V with VCC off."),
-                  (35, 136, "Use contact numbering C1/C2/C3/C5/C7. Assign the exact socket footprint before PCB layout.")]
-
-
-def make_strip(mff2, slot):
     bank = Sheet("bank", "16-way SIM bank")
     bank.labels = [use(n) for n in ("VLOGIC", "GND", "V_SIM", "A0", "A1", "A2", "A3", "E_N", "CLK")]
-    if not mff2:
-        bank.labels.append(use("RST"))
     bank.labels.append(use("COM", "bidirectional"))
     addresses = {f"A{i}": f"A{i}" for i in range(4)}
     mux_controls = addresses | {"E_N": "E_N", "VCC": "VLOGIC", "GND": "GND"}
-    mux_key = "CD74HC4067M_PassiveCOM" if mff2 else "CD74HC4067M"
+    mux_key = "CD74HC4067M_PassiveCOM"
     bank.add(mux_key, 74, 51, mux_controls | {"COM": "COM"} | {f"X{i}": f"IO_{i:02}" for i in range(16)})
-    if mff2:
-        bank.add(mux_key, 74, 112, mux_controls | {"COM": "V_SIM"} |
-                 {f"X{i}": f"RST_{i:02}" for i in range(16)})
-        bank.notes = [(30, 174, "Both muxes use the same address and enable. One slot receives DIO and RST."),
-                      (30, 181, "When a slot is deselected, its RST pull-down keeps the SIM in reset.")]
-    else:
-        bank.add("CD74HC4514M", 74, 103, addresses | {"E_N": "E_N", "LE": "VLOGIC", "VCC": "VLOGIC",
-                 "GND": "GND"} | {f"Y{i}": f"ON_{i:02}" for i in range(16)})
-        for y, src in ((147, "CLK"), (167, "RST")):
-            bank.add("SN74LVC1G17DBV", 52, y, {
-                "A": src, "VCC": "VLOGIC", "GND": "GND", "Y": f"{src}_RAW", "NC": None})
-            bank.res(88, y + 10, f"{src}_RAW", f"{src}_BUF", "33R")
-    for i in range(2 if mff2 else 4):
-        bank.cap(50 + (i % 2) * 42, 190 + (i // 2) * 14, "VLOGIC")
+    bank.add(mux_key, 74, 112, mux_controls | {"COM": "V_SIM"} |
+             {f"X{i}": f"RST_{i:02}" for i in range(16)})
+    bank.notes = [(30, 174, "Both muxes use the same address and enable. One slot receives DIO and RST."),
+                  (30, 181, "When a slot is deselected, its RST pull-down keeps the SIM in reset.")]
+    for i in range(2):
+        bank.cap(50 + i * 42, 190, "VLOGIC")
     for i in range(16):
         nets = {n: n for n, _ in slot.labels} | {"IO": f"IO_{i:02}"}
-        if mff2:
-            nets["RST"] = f"RST_{i:02}"
-        else:
-            nets["SLOT_EN"] = f"ON_{i:02}"
+        nets["RST"] = f"RST_{i:02}"
         bank.child(f"Slot {i:02}", slot, 115 + (i % 4) * 52, 22 + (i // 4) * 40, nets, 37)
 
-    module = Sheet("sim_module_mff2" if mff2 else "sim_module",
-                   "64-position MFF2 SIM strip | 1.8 V from controller" if mff2 else "64-slot SIM strip | Rev B")
-    clk_input = "CLK_IN_1V8" if mff2 else "CLK_IN"
-    input_label = "J IN from controller or upstream strip" if mff2 else "J IN from EVT or upstream strip"
-    cable(module, "STRIP_IN" if mff2 else "SIM_IN", 68, 30, input_label, SER="DS_IN")
-    cable(module, "STRIP_OUT" if mff2 else "SIM_OUT", 145, 30, "J OUT to second strip", SER="DS_OUT")
+    module = Sheet("sim_module_mff2", "64-position MFF2 SIM strip | 1.8 V from controller")
+    clk_input = "CLK_IN_1V8"
+    cable(module, "STRIP_IN", 68, 30, "J IN from controller or upstream strip", SER="DS_IN")
+    cable(module, "STRIP_OUT", 145, 30, "J OUT to second strip", SER="DS_OUT")
     sr(module, 74, 66, "LOCAL_SER", ["E0_N", "E1_N", "E2_N", "E3_N",
                                  "A0", "A1", "A2", "A3", "DS_OUT"])
     for i, net in enumerate(("E0_N", "E1_N", "E2_N", "E3_N", "A0", "A1", "A2", "A3",
@@ -313,7 +219,7 @@ def make_strip(mff2, slot):
     module.cap(262, 40, "VLOGIC", "10uF")
     for i in range(3):
         module.cap(260, 141 + i * 10, "VLOGIC")
-    for i, net in enumerate(("MODULE_IO" if mff2 else "UART_IO", "MODULE_IO", "V_SIM", "RCLK", "DS_OUT")):
+    for i, net in enumerate(("MODULE_IO", "MODULE_IO", "V_SIM", "RCLK", "DS_OUT")):
         module.test(39 + i * 43, 178, net)
     for i in range(4):
         module.child(f"Bank {i} | slots {16 * i:02}-{16 * i + 15:02}", bank,
@@ -321,50 +227,10 @@ def make_strip(mff2, slot):
                      {"E_N": f"E{i}_N", "COM": "MODULE_IO"}, 39)
     module.notes = [(30, 194, "Bring-up: fit one bank for 16 slots. Fit four banks for 64 slots."),
                     (30, 201, "For 128 slots, cable J OUT to J IN on the second identical module."),
-                    (30, 208, "EVT rails are passed through. V_SIM and card-side I/O stay local to each strip.")]
-    if mff2:
-        module.notes[2:] = [(30, 208, "Pin 7: regulated 1.8 V SIM supply. Pin 2: 3.3 V logic supply."),
-                            (30, 215, "Pin 8: 1.8 V CLK. Pin 10: 1.8 V bidirectional open-drain DIO.")]
-        add_mff2_interface(module)
-        interface = make_evt()
-        return (interface, module), [interface, module, slot]
-
-    lane = Sheet("lane", "SIM strip | power, CLK and I/O")
-    lane.labels = [use(n) for n in ("EVT5V", "VLOGIC", "GND", "DS", "SHCP", "RCLK", "OE_N", clk_input)] + [
-        use("UART_IO", "bidirectional"), use("COM", "bidirectional"),
-        *(use(n, "output") for n in ("V_SIM", "CLK", "RST", "DS_OUT"))]
-    reset, power_en, clock_en = "RST", "POWER_EN", "CLOCK_EN"
-    sr(lane, 72, 47, "DS", [None, power_en, clock_en, reset, "IO_EN", "CLAMP", None, None, "DS_OUT"])
-    module.child("Local interface", lane, 150, 52,
-                 {n: n for n, _ in lane.labels}
-                 | {"DS": "DS_IN", "COM": "MODULE_IO", "DS_OUT": "LOCAL_SER"}, 54)
-    populate_voltage_selector(lane)
-    lane.add("SN74LVC1G04DBV", 69, 162,
-             {"A": clk_input, "VCC": "VLOGIC", "GND": "GND", "Y": "CLK_FALL", "NC": None})
-    lane.add("SN74LVC1G74DCT", 132, 162, {"CLK": "CLK_FALL", "D": clock_en,
-             "CLR_N": power_en, "PRE_N": "VLOGIC", "VCC": "VLOGIC", "GND": "GND",
-             "Q": "CLK_GATE", "Q_N": None})
-    lane.add("SN74LVC1G08DBV", 193, 162, {
-        "A": clk_input, "B": "CLK_GATE", "VCC": "VLOGIC", "GND": "GND", "Y": "CLK_DRV"})
-    lane.res(260, 162, "CLK_DRV", "CLK", "33R")
-    lane.add("TCA9517ADGK", 170, 48, {
-             "VCCA": "V_SIM", "SCLA": "GND", "SDAA": "COM",
-             "GND": "GND", "VCCB": "VLOGIC", "SCLB": "GND", "SDAB": "UART_IO", "EN": "IO_EN"})
-    lane.res(170, 25, "COM", "V_SIM", "4.7k")
-    lane.res(170, 70, "UART_IO", "VLOGIC", "4.7k")
-    lane.add("2N7002", 171, 84, {"G": "CLAMP", "D": "COM", "S": "GND"})
-    lane.cap(260, 137, "V_SIM")
-    for i, net in enumerate((power_en, clock_en, reset, "IO_EN", "CLAMP")):
-        lane.res(42 + i * 46, 194, net, "GND", "47k")
-    for i in range(5):
-        lane.cap(42 + i * 43, 205, "VLOGIC")
-    for i, net in enumerate(("V_SIM", "COM", "UART_IO", "CLK", "RST")):
-        lane.test(42 + i * 43, 216, net)
-    lane.notes = [(29, 179, "CLK gate enable is captured on the falling edge. PRE_N high, CLR_N tracks power."),
-                  (29, 184, "Set DIP with EVT power disconnected. A strip uses one voltage for every slot.")]
-
-    interface = make_evt()
-    return (interface, module), [interface, lane, module, bank, slot]
+                    (30, 208, "Pin 7: regulated 1.8 V SIM supply. Pin 2: 3.3 V logic supply."),
+                    (30, 215, "Pin 8: 1.8 V CLK. Pin 10: 1.8 V bidirectional open-drain DIO.")]
+    add_mff2_interface(module)
+    return module
 
 
 def add_mff2_interface(module):
@@ -440,39 +306,6 @@ def flatten_mff2(module):
             path = f"{root_path}/{uid(main.name, 'child', slot_name)}"
             slot.paths.append((main.name, path, str(number + 2), slot_instances[number][3] + [dio_pullups[number]]))
     return main, slot
-
-
-def populate_voltage_selector(lane):
-    lane.rc("DIP_SPST", 265, 48, "VLOGIC", "VSEL", "OFF 1.8 V / ON 3.0 V")
-    lane.res(265, 65, "VSEL", "GND", "47k")
-    for index, voltage in enumerate(("18", "30")):
-        lane.add(f"TLV755{voltage}PDBV", 67 + index * 58, 109, {
-            "VIN": "EVT5V", "EN": "VLOGIC", "GND": "GND", "OUT": f"RAIL{voltage}", "NC": None})
-        lane.cap(67 + index * 58, 124, "EVT5V", "1uF")
-        lane.cap(67 + index * 58, 134, f"RAIL{voltage}", "4.7uF")
-    lane.add("TPS2116DRL", 181, 109, {"VIN1": "RAIL30", "VIN2": "RAIL18", "PR1": "VSEL",
-             "MODE": "VLOGIC", "GND": "GND", "VOUT": "SEL_RAIL", "ST": None})
-    lane.cap(181, 124, "SEL_RAIL", "10uF")
-    lane.add("TPS22919DCK", 260, 109, {
-        "VIN": "SEL_RAIL", "ON": "POWER_EN", "GND": "GND", "OUT": "V_SIM", "NC": None, "QOD": "V_SIM"})
-    lane.cap(260, 124, "V_SIM", "1uF")
-
-
-def make_evt():
-    interface = Sheet("evt_carrier", "CH32V407VET-R0 SIM wiring")
-    for index, (name, nets) in enumerate(EVT.items()):
-        interface.add(name, 73 + index * 62, 54, {net: net for net in nets.values()})
-    uart_def = (ROOT / "firmware" / "pins.def").read_text()
-    for i, data_p, data_b, latch_p, latch_b in re.findall(
-            r"SIM_PIN\((\d), USART\d, ([A-E]), (\d+), ([A-E]), (\d+)\)", uart_def):
-        index = int(i)
-        cable(interface, "SIM_OUT", 65 + (index % 4) * 66, 104 + (index // 4) * 46,
-              f"USART{index + 1} to strip IN", SER="PB13", SHCP="PB15", RCLK=f"P{latch_p}{latch_b}",
-              OE_N="PD0", CLK_IN="PC6", UART_IO=f"P{data_p}{data_b}")
-    interface.notes = [(35, 201, "Use EVT revision CH32V407VET-R0, schematic page 3. RJ45 and SWD remain on EVT."),
-                       (35, 208, "EVT P7 supplies 5 V. Verify the source and header current budget on the bench."),
-                       (35, 215, "Passive harness only. Pin 9 is reserved. Pin 10 is the 3.3 V SIM data bus.")]
-    return interface
 
 
 def walk(project, sheet, path, refs, pages):
@@ -558,32 +391,22 @@ def render(sheet, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mff2", action="store_true", help="write the separate soldered MFF2 variant")
-    args = parser.parse_args()
-    target = HARDWARE / "mff2" if args.mff2 else HARDWARE
+    parser.add_argument("--mff2", action="store_true", help=argparse.SUPPRESS)
+    parser.parse_args()
+    target = HARDWARE / "mff2"
     target.mkdir(exist_ok=True)
-    if args.mff2:
-        ref, left, right, _, data, val = LIB["TVS"]
-        LIB["TVS"] = (ref, left, right, "MultiSIM:Texas_DPY0002A", data, val)
-    roots, sheets = make_design(args.mff2)
-    if args.mff2:
-        strip, card = flatten_mff2(roots[1])
-        roots = (strip,)
-        sheets = (strip, card)
-    for root in roots:
-        if not root.paths:
-            walk(root.name, root, f"/{uid(root.name)}", defaultdict(int), [])
-        project = root.name + ".kicad_pro"
-        project_file = target / project
-        if not args.mff2 or not project_file.exists():
-            project_file.write_text(
-                json.dumps({"meta": {"filename": project, "version": 1}}, indent=2) + "\n",
-                encoding="utf-8")
+    ref, left, right, _, data, val = LIB["TVS"]
+    LIB["TVS"] = (ref, left, right, "MultiSIM:Texas_DPY0002A", data, val)
+    sheets = flatten_mff2(make_strip())
+    project_file = target / "sim_strip.kicad_pro"
+    if not project_file.exists():
+        project_file.write_text(
+            json.dumps({"meta": {"filename": project_file.name, "version": 1}}, indent=2) + "\n",
+            encoding="utf-8")
     for sheet in sheets:
         render(sheet, target)
     lib = "(kicad_symbol_lib (version 20241209) (generator kicad_symbol_editor)\n"
-    library_parts = sorted({key for sheet in sheets for key, *_ in sheet.parts}) if args.mff2 else (
-        key for key in LIB if key not in ("STRIP_IN", "STRIP_OUT", "CD74HC4067M_PassiveCOM"))
+    library_parts = sorted({key for sheet in sheets for key, *_ in sheet.parts})
     (target / "MultiSIM.kicad_sym").write_text(
         lib + "\n".join(symbol_library(key, False) for key in library_parts) + "\n)\n", encoding="utf-8")
     (target / "sym-lib-table").write_text(

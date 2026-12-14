@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740" role="img"><title>512 MFF2 半高机箱 · 1U 平插结构</title>
+<defs>
+<marker id="start" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto"><path fill="#526a81" d="M0 3.5 7 0 7 7Z"/></marker>
+<marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#526a81" d="M0 0 7 3.5 0 7Z"/></marker>
+</defs><rect width="1100" height="740" fill="#fff"/>
+<text x="42" y="51" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">半高机箱 · 八槽水平直插</text>
+<text x="42" y="78" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">160 × 180 × 44.45 mm · 1U 高度 · 左右各四层，每层两张板</text>
+<line x1="42" y1="99" x2="1058" y2="99" stroke="#526a81" stroke-width="0.8"/>
+<text x="42" y="140" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">前视 · 共用前盖移除</text>
+<rect x="75" y="179.32" width="384" height="106.68" fill="#edf3f8" stroke="#30455b" stroke-width="0.9"/>
+<rect x="79.8" y="182.2" width="374.4" height="100.92" fill="#f5f8fa" stroke="#9db1c5" stroke-width="0.9"/>
+<rect x="79.8" y="189.52" width="13.2" height="93.6" fill="#adbfce" stroke="#577188" stroke-width="0.9"/>
+<rect x="258.6" y="189.52" width="16.8" height="93.6" fill="#adbfce" stroke="#577188" stroke-width="0.9"/>
+<rect x="441" y="189.52" width="13.2" height="93.6" fill="#adbfce" stroke="#577188" stroke-width="0.9"/>
+<rect x="89.4" y="270.16" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="175.8" y="266.8" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">01</text>
+<rect x="89.4" y="247.36" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="175.8" y="244" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">02</text>
+<rect x="89.4" y="224.56" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="175.8" y="221.2" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">03</text>
+<rect x="89.4" y="201.76" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="175.8" y="198.4" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">04</text>
+<rect x="271.8" y="270.16" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="358.2" y="266.8" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">05</text>
+<rect x="271.8" y="247.36" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="358.2" y="244" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">06</text>
+<rect x="271.8" y="224.56" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="358.2" y="221.2" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">07</text>
+<rect x="271.8" y="201.76" width="172.8" height="3.84" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<text x="358.2" y="198.4" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">08</text>
+<line x1="75" y1="286" x2="75" y2="304" stroke="#526a81" stroke-width="0.8"/>
+<line x1="459" y1="286" x2="459" y2="304" stroke="#526a81" stroke-width="0.8"/>
+<line x1="75" y1="304" x2="459" y2="304" stroke="#526a81" stroke-width="1.1" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="267" y="298" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">160</text>
+<line x1="75" y1="179.32" x2="52" y2="179.32" stroke="#526a81" stroke-width="0.8"/>
+<line x1="75" y1="286" x2="52" y2="286" stroke="#526a81" stroke-width="0.8"/>
+<line x1="52" y1="179.32" x2="52" y2="286" stroke="#526a81" stroke-width="1.1" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="45" y="232.66" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 45 232.66)">44.45</text>
+<text x="75" y="333" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">层距 9.5 mm · 左右共用 3 条四层导向件</text>
+<text x="553" y="140" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">侧剖 · 前侧抽取、后端插合</text>
+<rect x="593" y="181.54" width="423" height="104.46" fill="#edf3f8" stroke="#30455b" stroke-width="0.9"/>
+<rect x="595.82" y="184.36" width="417.36" height="98.82" fill="#f5f8fa" stroke="#9db1c5" stroke-width="0.9"/>
+<rect x="952.93" y="189.18" width="3.76" height="90.95" fill="#a6d9dd" stroke="#32747b" stroke-width="0.9"/>
+<rect x="635.3" y="270.49" width="293.75" height="3.76" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<rect x="926.09" y="259.52" width="5.97" height="10.03" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.95" y="259.96" width="19.98" height="6.25" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.06" y="262.34" width="14.1" height="1.5" fill="#ddad53" stroke="#8f6021" stroke-width="0.9"/>
+<rect x="635.3" y="248.17" width="293.75" height="3.76" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<rect x="926.09" y="237.19" width="5.97" height="10.03" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.95" y="237.64" width="19.98" height="6.25" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.06" y="240.01" width="14.1" height="1.5" fill="#ddad53" stroke="#8f6021" stroke-width="0.9"/>
+<rect x="635.3" y="225.84" width="293.75" height="3.76" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<rect x="926.09" y="214.87" width="5.97" height="10.03" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.95" y="215.31" width="19.98" height="6.25" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.06" y="217.69" width="14.1" height="1.5" fill="#ddad53" stroke="#8f6021" stroke-width="0.9"/>
+<rect x="635.3" y="203.52" width="293.75" height="3.76" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<rect x="926.09" y="192.54" width="5.97" height="10.03" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.95" y="192.99" width="19.98" height="6.25" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="932.06" y="195.36" width="14.1" height="1.5" fill="#ddad53" stroke="#8f6021" stroke-width="0.9"/>
+<rect x="956.69" y="234.3" width="59.31" height="32.9" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="956.69" y="196.7" width="28.2" height="32.9" fill="#a6d9dd" stroke="#32747b" stroke-width="0.9"/>
+<line x1="639" y1="203" x2="605" y2="203" stroke="#526a81" stroke-width="1.1" marker-end="url(#end)"/>
+<text x="630" y="175" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start">前抽</text>
+<line x1="593" y1="286" x2="593" y2="304" stroke="#526a81" stroke-width="0.8"/>
+<line x1="1016" y1="286" x2="1016" y2="304" stroke="#526a81" stroke-width="0.8"/>
+<line x1="593" y1="304" x2="1016" y2="304" stroke="#526a81" stroke-width="1.1" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="804.5" y="298" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">180</text>
+<text x="595" y="333" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">后置立式主控／背板合一，八卡直插，无槽间线束。</text>
+<line x1="42" y1="365" x2="1058" y2="365" stroke="#526a81" stroke-width="0.8"/>
+<text x="42" y="405" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">俯视 · 上盖隐藏</text>
+<rect x="76" y="432" width="227.2" height="255.6" fill="#edf3f8" stroke="#30455b" stroke-width="0.9"/>
+<rect x="83.1" y="467.84" width="213" height="2.27" fill="#a6d9dd" stroke="#32747b" stroke-width="0.9"/>
+<rect x="84.52" y="484.54" width="102.24" height="177.5" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<rect x="192.44" y="484.54" width="102.24" height="177.5" fill="#9bd0b9" stroke="#29694f" stroke-width="0.9"/>
+<rect x="78.84" y="491.64" width="7.81" height="190.28" fill="#adbfce" stroke="#577188" stroke-width="0.9"/>
+<rect x="184.63" y="491.64" width="9.94" height="190.28" fill="#adbfce" stroke="#577188" stroke-width="0.9"/>
+<rect x="292.55" y="491.64" width="7.81" height="190.28" fill="#adbfce" stroke="#577188" stroke-width="0.9"/>
+<rect x="115.05" y="470.11" width="39.76" height="16.22" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="222.97" y="470.11" width="39.76" height="16.22" fill="#6d87ab" stroke="#385274" stroke-width="0.9"/>
+<rect x="83.1" y="662.61" width="213" height="2.41" fill="#acbdca" stroke="#577188" stroke-width="0.9"/>
+<text x="135.64" y="550" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">左列 4 张</text>
+<text x="243.56" y="550" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">右列 4 张</text>
+<text x="349" y="473" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start">后端共用主板</text>
+<text x="349" y="500" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">前端共用可拆限位条</text>
+<text x="349" y="527" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">卡条外形 125 × 72 mm</text>
+<text x="349" y="554" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">正面预留约 145 mm 抽板空间</text>
+<text x="555" y="405" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">装配与验证</text>
+<text x="555" y="449" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">1. 打开上盖，卸下共用限位条，水平插拔单条。</text>
+<text x="555" y="484" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">2. 每条沿导槽承重，后端使用 2.54 mm 弯排针直插。</text>
+<text x="555" y="519" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">3. 44.45 mm 为外部高度，含 1.2 mm 上下钣金。</text>
+<text x="555" y="554" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">4. 连接器和后 I/O 开孔按包络，布线与样件定版后复核。</text>
+<text x="555" y="589" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">5. 1U 内的温升和压降按整机上电实测。</text>
+<text x="1058" y="709" fill="#21364a" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">尺寸单位 mm · 方案 D</text>
+</svg>

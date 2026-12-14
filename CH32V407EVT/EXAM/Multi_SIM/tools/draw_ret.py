@@ -29,9 +29,9 @@ GPIO.update(PB13="SER", PB15="SHCP", PB12="OE_N", PB6="CLK_3V3",
 MCU_PINS = """
 1:VBAT:v 2:PC13:b 3:PC14:b 4:PC15:b 5:XI:p 6:XO:p 7:NRST:p 8:PC0:b
 9:PC1:b 10:PC2:b 11:PC3:b 12:VSSA:v 13:VDDA:v 14:PA0:b 15:PA1:b 16:PA2:b
-17:PA3:b 18:VDD18:v 19:PA4:b 20:PA5:b 21:PA6:b 22:PA7:b 23:PC4:b 24:PC5:b
+17:PA3:b 18:VDD_PIN18:v 19:PA4:b 20:PA5:b 21:PA6:b 22:PA7:b 23:PC4:b 24:PC5:b
 25:PB0:b 26:PB1:b 27:VDDK:s 28:MDIRN:p 29:MDIRP:p 30:MDITN:p 31:MDITP:p 32:VDD32:v
-33:VSS33:v 34:PD8:b 35:PB12:b 36:PB13:b 37:PB14:b 38:PB15:b 39:PB11:b 40:PB10:b
+33:VSS33:v 34:PD8_VDD18:p 35:PB12:b 36:PB13:b 37:PB14:b 38:PB15:b 39:PB11:b 40:PB10:b
 41:PD14:b 42:PD15:b 43:PA8:b 44:PA9:b 45:PA10:b 46:PA11:b 47:PA12:b 48:PA13:b
 49:VDD49:v 50:PA14:b 51:PA15:b 52:PC10:b 53:PC11:b 54:PC12:b 55:PD2:b 56:PB3:b
 57:PB4:b 58:PB5:b 59:PB6:b 60:PB7:b 61:PB8:b 62:PB9:b 63:VSS63:v 64:VDD64:v
@@ -40,7 +40,14 @@ MCU_PINS = """
 
 def define_symbols():
     part("CH32V407RET6", "U", " ".join(MCU_PINS[:32]), " ".join(MCU_PINS[32:]),
-         "Package_QFP:LQFP-64_7x7mm_P0.4mm")
+         "Package_QFP:LQFP-64_7x7mm_P0.4mm", value="CH32V407RET6 / CH32V467RET6")
+    part("USB_C_31_M_12", "J",
+         "A4:VBUS_A4:p A9:VBUS_A9:p B4:VBUS_B4:p B9:VBUS_B9:p A5:CC1:p B5:CC2:p A8:SBU1:p B8:SBU2:p",
+         "A6:DP1:p B6:DP2:p A7:DM1:p B7:DM2:p A1:GND_A1:p A12:GND_A12:p B1:GND_B1:p B12:GND_B12:p SH:SHIELD:p",
+         "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", value="USB-C device | TYPE-C-31-M-12")
+    part("TPD2EUSB30A", "D", "1:DP:p 2:DM:p", "3:GND:p",
+         "Package_TO_SOT_SMD:Texas_DRT-3", "https://www.ti.com/lit/ds/symlink/tpd2eusb30a.pdf")
+    part("2N7002", "Q", "1:G:i", "3:D:p 2:S:p", "Package_TO_SOT_SMD:SOT-23")
     part("RS0104YQ", "U", "1:VCCA:v 2:A1:b 3:A2:b 4:A3:b 5:A4:b 6:NC6:n 7:GND:v",
          "14:VCCB:v 13:B1:b 12:B2:b 11:B3:b 10:B4:b 9:NC9:n 8:OE:i",
          "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
@@ -113,10 +120,29 @@ def evt_adapter():
     return sheet
 
 
+def usb_device(sheet):
+    sheet.add("USB_C_31_M_12", 495, 67, {
+        "VBUS_A4": "USB_VBUS", "VBUS_A9": "USB_VBUS", "VBUS_B4": "USB_VBUS", "VBUS_B9": "USB_VBUS",
+        "CC1": "USB_CC1", "CC2": "USB_CC2", "SBU1": None, "SBU2": None,
+        "DP1": "USB1_DP", "DP2": "USB1_DP", "DM1": "USB1_DM", "DM2": "USB1_DM",
+        "GND_A1": "GND", "GND_A12": "GND", "GND_B1": "GND", "GND_B12": "GND", "SHIELD": "GND"})
+    sheet.res(557, 87, "USB_CC1", "GND", "5.1k")
+    sheet.res(557, 104, "USB_CC2", "GND", "5.1k")
+    sheet.add("TPD2EUSB30A", 557, 62, {"DP": "USB1_DP", "DM": "USB1_DM", "GND": "GND"})
+    sheet.add("2N7002", 500, 137, {"G": "USB_VBUS", "D": "USB_VBUS_N", "S": "GND"})
+    sheet.res(557, 132, "USB_VBUS", "GND", "100k")
+    sheet.res(557, 149, "VLOGIC", "USB_VBUS_N", "10k")
+    sheet.notes += [(465, 43, "USB1 | self-powered USB 2.0 Type-C device"),
+                    (465, 165, "USB_VBUS_N is low when attached. Enable USB PHY only while VBUS is present."),
+                    (465, 173, "USB VBUS is used for detection. Board power comes from the external supplies."),
+                    (465, 181, "Route USB1 DP/DM as a 90-ohm differential pair. Place ESD protection at J.")]
+
+
 def production():
-    sheet = Sheet("ret_controller", "CH32V407RET6 controller | eight SIM lanes, LOG and CMD", paper="A2")
-    core = GPIO | {name: "VLOGIC" for name in ("VBAT", "VDDA", "VDD18", "VDD32", "VDD49", "VDD64")}
-    core.update(VSSA="GND", VSS33="GND", VSS63="GND", VDDK="VDDK", XI="HSE_IN", XO="HSE_OUT", NRST="NRST")
+    sheet = Sheet("ret_controller", "CH32V407RET6 / CH32V467RET6 | eight SIM lanes, LOG, CMD and USB1", paper="A1")
+    core = GPIO | {name: "VLOGIC" for name in ("VBAT", "VDDA", "VDD_PIN18", "VDD32", "VDD49", "VDD64")}
+    core.update(VSSA="GND", VSS33="GND", VSS63="GND", VDDK="VDDK", XI="HSE_IN", XO="HSE_OUT", NRST="NRST",
+                PA10="USB_VBUS_N", PA11="USB1_DM", PA12="USB1_DP", PD8_VDD18="MCU_PIN34")
     core.update({name: name for name in ("MDIRN", "MDIRP", "MDITN", "MDITP")})
     sheet.add("CH32V407RET6", 74, 65, {p.split(":")[1]: core.get(p.split(":")[1]) for p in MCU_PINS})
     sheet.add("LOGIC_RAIL_IN", 60, 125, {"VLOGIC": "VLOGIC", "GND": "GND"}, "Regulated 3.3 V logic supply")
@@ -137,7 +163,15 @@ def production():
     sheet.res(421, 275, "ETH_LED1", "LED1_A", "470R")
     sheet.res(421, 287, "ETH_LED0", "LED0_A", "470R")
     shared_interface(sheet)
-    sheet.notes += [(25, 23, "MCU | CH32V407RET6 LQFP64"),
+    usb_device(sheet)
+    sheet.cap(254, 335, "VLOGIC", "10uF")
+    sheet.cap(296, 335, "VDDK")
+    sheet.add("C", 80, 346, {"1": "MCU_PIN34", "2": "GND"}, "100nF", dnp=True)
+    sheet.add("C", 129, 346, {"1": "MCU_PIN34", "2": "GND"}, "2.2uF", dnp=True)
+    sheet.notes += [(25, 23, "MCU | CH32V407RET6 or CH32V467RET6, LQFP64"),
+                    (47, 331, "Pin 34 assembly: fit both capacitors for CH32V467RET6 only."),
+                    (47, 359, "Pin 34 is PD8 on CH32V407RET6 and internal VDD18 output on CH32V467RET6."),
+                    (230, 349, "Place 10uF and 100nF at pin 32 (main VDD)."),
                     (267, 250, "10/100 Ethernet | embedded PHY, reference RET-R0 magnetics"),
                     (249, 320, "Fit the VDD capacitors close to the MCU.")]
     return sheet
