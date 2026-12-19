@@ -1,0 +1,23 @@
+{
+  "gpio": [
+    { "port": "A", "pin": 16, "mode": "OUT", "pull": "NONE", "value": 1 },
+    { "port": "A", "pin": 17, "mode": "IN", "pull": "UP" }
+  ],
+  "adc": {
+    "channels": [1, 2, 3, 4]
+  },
+  "pwm": [{ "channel": 1, "frequency_hz": 1000, "duty_permille": 500 }],
+  "uart": {
+    "baudrate": 115200,
+    "data_bits": 8,
+    "parity": "N",
+    "stop_bits": 1,
+    "mode": "NORMAL",
+    "flow": "NONE"
+  },
+  "i2c": {
+    "clock_hz": 400000
+  },
+
+  "commands": ["INFO", "PD STATUS"]
+}
